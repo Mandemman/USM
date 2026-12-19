@@ -1,0 +1,40 @@
+name: Deploy USM to Apps Script
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install clasp
+        run: npm install -g @google/clasp
+
+      - name: Write clasp credentials
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          CLASP_JSON_DEV: ${{ secrets.CLASP_JSON_DEV }}
+          CLASP_JSON_PROD: ${{ secrets.CLASP_JSON_PROD }}
+        run: |
+          printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            printf '%s' "$CLASP_JSON_PROD" > .clasp.json
+          else
+            printf '%s' "$CLASP_JSON_DEV" > .clasp.json
+          fi
+
+      - name: Push to Google Apps Script
+        run: clasp push --force
