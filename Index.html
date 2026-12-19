@@ -1,0 +1,2372 @@
+<!-- USM | File: Index.html | Version: v1.2.0-beta | Updated: 2026-12-18 -->
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --blue: #2563eb; --blue-soft: #eff6ff; --green: #16a34a; --green-soft: #f0fdf4;
+      --red: #dc2626; --red-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+
+    header {
+      background: var(--ink); color: #fff; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      border-bottom: 3px solid var(--blue);
+    }
+    .brand { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge { background: var(--blue); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+    .badge-ai { background: #7c3aed; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 700; text-transform: uppercase; }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .class-switcher { background: #1e293b; color: #fff; border: 1px solid #475569; font-weight: 600; }
+
+    .demo-banner {
+      background: var(--blue-soft); border-bottom: 1px solid #bfdbfe; color: #1e3a8a;
+      padding: 10px 24px; display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px;
+    }
+
+    select, input, textarea, button { font-size: 14px; border-radius: 6px; border: 1px solid var(--border); padding: 7px 11px; }
+    textarea { width: 100%; resize: vertical; font-family: inherit; }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s; }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-green:hover { background: #15803d; }
+    .btn-red { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn-red:hover { background: #b91c1c; }
+    .btn-ghost { background: #fff; color: var(--ink); }
+    .btn-ghost:hover { background: #f1f5f9; }
+    .btn-dark { background: #1e293b; color: #fff; border-color: #334155; }
+    .btn-dark:hover, .btn-dark.active { background: var(--blue); border-color: var(--blue); }
+    .btn-icon { padding: 4px 8px; font-size: 14px; background: #fff; border: 1px solid var(--border); border-radius: 6px; }
+    .btn-icon:hover { background: var(--blue-soft); border-color: var(--blue); }
+
+    main { max-width: 1280px; margin: 24px auto; padding: 0 20px; }
+    .toolbar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .card-header {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .card-header h2 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .card-body { padding: 18px; }
+    .hint { font-size: 12px; color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: center; }
+    th { background: #f1f5f9; font-weight: 600; color: var(--ink); font-size: 13px; }
+    th.left, td.left { text-align: left; }
+    tbody tr.clickable { cursor: pointer; transition: background 0.1s; }
+    tbody tr.clickable:hover { background: #f8fafc; }
+    .q-meta { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+    .pill-green { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
+    .pill-blue  { background: var(--blue-soft);  color: var(--blue);  border: 1px solid #bfdbfe; }
+    .pill-red   { background: var(--red-soft);   color: var(--red);   border: 1px solid #fecaca; }
+    .pill-gray  { background: #f1f5f9; color: var(--muted); border: 1px solid var(--border); }
+
+    .res-link {
+      display: inline-block; padding: 3px 9px; margin: 2px; border-radius: 6px;
+      background: var(--blue-soft); color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 600; border: 1px solid #bfdbfe;
+    }
+    .res-link:hover { background: var(--blue); color: #fff; }
+    .chip { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; background: #f1f5f9; border: 1px solid var(--border); cursor: pointer; margin: 2px; }
+    .chip:hover { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; border-top: 3px solid var(--blue); }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-value { font-size: 28px; font-weight: 800; margin: 6px 0 2px; color: var(--ink); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .prog-row { margin-bottom: 12px; }
+    .prog-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .prog-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+
+    .boundaries-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 18px; }
+    .b-inputs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .b-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .b-item label { font-size: 12px; font-weight: 700; }
+    .b-item input { width: 62px; text-align: center; padding: 5px; }
+    .histogram { display: flex; align-items: flex-end; gap: 10px; height: 110px; padding-top: 10px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar { width: 100%; max-width: 36px; background: var(--blue); border-radius: 4px 4px 0 0; transition: height 0.2s; min-height: 2px; }
+    .bar-count { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+    .bar-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 620px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .modal-lg { max-width: 860px; }
+    .modal-header { padding: 16px 20px; background: var(--ink); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .modal-body { padding: 18px 20px; overflow-y: auto; }
+    .modal-footer { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc; gap: 10px; flex-wrap: wrap; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .q-entry-row { display: grid; grid-template-columns: 1fr 90px 80px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .q-entry-row input { width: 100%; text-align: center; font-weight: 700; font-size: 15px; }
+    .q-entry-row input:focus { outline: 2px solid var(--blue); border-color: var(--blue); background: var(--blue-soft); }
+    .q-builder-row { display: grid; grid-template-columns: 65px 60px 130px 85px 95px 1fr 32px; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .res-builder-row { display: grid; grid-template-columns: 1fr 1.4fr 32px; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .clash-box { padding: 12px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; }
+    .clash-red { background: var(--red-soft); border: 1px solid #fecaca; color: #991b1b; }
+    .clash-blue { background: var(--blue-soft); border: 1px solid #bfdbfe; color: #1e40af; }
+    .clash-green { background: var(--green-soft); border: 1px solid #bbf7d0; color: #166534; }
+
+    #loading { text-align: center; padding: 60px; color: var(--muted); font-size: 16px; }
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .boundaries-grid, .form-grid, .two-col { grid-template-columns: 1fr; }
+      .q-builder-row, .res-builder-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>USM</span>
+    <select id="classSelect" class="class-switcher" onchange="switchClass(this.value)" style="display:none;" title="Switch active class / block"></select>
+    <span class="badge" id="roleBadge">Loading...</span>
+    <span class="badge" id="versionBadge" onclick="openWhatsNewModal()" style="display:none; background:#334155; cursor:pointer;" title="Click to view latest USM version & patch notes"></span>
+  </div>
+  <div class="header-controls" id="teacherControls" style="display:none;">
+    <button class="btn-dark" id="navMarkbook" onclick="switchTeacherTab('MAIN')">📊 Markbook</button>
+    <button class="btn-dark" id="navAgenda" onclick="switchTeacherTab('AGENDA')">📅 Daily Agenda</button>
+    <button class="btn-dark" id="navSettings" onclick="switchTeacherTab('SETTINGS')" title="Configure courses, classes, rosters, boundaries, and templates">⚙️ Settings</button>
+    <button class="btn-dark" onclick="openTutorialModal(0)" title="Launch the step-by-step USM setup & feature walkthrough">🧭 Quick Tour</button>
+    <select id="viewAsSelect" onchange="activeSection='MAIN'; selectedStudentAsmId=null; studentTab='PROGRESS'; renderApp();" title="Preview as any student in this class">
+      <option value="TEACHER">View As: Teacher</option>
+    </select>
+  </div>
+</header>
+
+<div class="demo-banner" id="demoBanner">
+  <div><strong>👋 Demo Mode Active:</strong> Explore the sample class, then configure your own Courses &amp; Classes and clear sample data in Settings.</div>
+  <button class="btn-primary" onclick="switchTeacherTab('SETTINGS')" style="padding:5px 12px; font-size:13px;">Open Setup &amp; Settings</button>
+</div>
+
+<main>
+  <div id="loading">Loading your markbook from Google Sheets...</div>
+
+  <!-- TEACHER MARKBOOK VIEW -->
+  <div id="teacherView" style="display:none;">
+    <div class="toolbar">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <strong>Assessment:</strong>
+        <select id="assessmentSelect" onchange="loadCurrentBoundaries(); renderMarkbook();" title="Switch active assessment"></select>
+        <span class="badge" id="asmLevelBadge" style="background:#0f172a;"></span>
+        <span id="teacherAsmFiles" style="display:inline-flex; gap:6px; align-items:center;"></span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="openNewAsmModal()" title="Create a new assessment for this class">+ New Assessment</button>
+        <button class="btn-ghost" id="editAsmBtn" style="display:none;" onclick="openEditAsmModal()" title="Edit this assessment's title, date, links, questions, or delete it">✏️ Edit Assessment</button>
+        <button class="btn-ghost" id="cloneAsmBtn" style="display:none;" onclick="openCloneAsmModal()" title="Duplicate this test's questions to a linked block">📋 Clone to Linked Block</button>
+        <button class="btn-ghost" id="postCalBtn" onclick="openPostCalModal()" title="Check student clashes and post L3/L4 assessment to this class's Grade-Level Calendar">📅 Post to Calendar</button>
+        <button class="btn-ghost" onclick="toggleBoundaries()">📊 Boundaries &amp; Histogram</button>
+      </div>
+    </div>
+
+    <div class="card" id="boundariesPanel" style="display:none;">
+      <div class="card-header">
+        <h2 id="boundariesTitle">Variable Grade Boundaries &amp; Distribution</h2>
+        <button class="btn-green" id="saveBoundariesBtn" onclick="saveBoundaries()">Save Boundaries</button>
+      </div>
+      <div class="boundaries-grid">
+        <div>
+          <div class="hint" style="margin-bottom:10px;">Minimum % required for each grade (updates table live):</div>
+          <div class="b-inputs" id="boundaryInputs"></div>
+        </div>
+        <div>
+          <div class="hint">Class Grade Distribution:</div>
+          <div class="histogram" id="histogram"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 id="markbookHeaderTitle">Class Markbook</h2>
+        <span class="hint">Click a row to enter marks. Click 👤 for Student Deep-Dive (Nido Best-Fit) or ✉️ for Gmail Draft.</span>
+      </div>
+      <div class="table-wrap"><table id="markbookTable"></table></div>
+    </div>
+  </div>
+
+  <!-- TEACHER DAILY AGENDA VIEW -->
+  <div id="agendaView" style="display:none;">
+    <div class="toolbar">
+      <div>
+        <h2 style="margin:0; font-size:18px;">📅 Daily Agenda &amp; Lesson Planner</h2>
+        <span class="hint" id="remainingLessonsText"></span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <input type="date" id="syncStartDate">
+        <span class="hint">to</span>
+        <input type="date" id="syncEndDate">
+        <button class="btn-primary" id="syncAgendaBtn" onclick="runAgendaSync()" title="Pull matching block dates from your school's rotation calendar">🔄 Sync Dates</button>
+        <button class="btn-ghost" id="rescanAgendaBtn" onclick="runAgendaRescan()" title="Use if an unexpected event (e.g., earthquake or holiday) shifted the school rotation. Keeps lesson plans from Start Date onward and maps them onto updated dates.">🔁 Rescan &amp; Shift</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Lesson Sequence</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-green" onclick="runBulkPublish(true)">Publish Selected</button>
+          <button class="btn-ghost" onclick="runBulkPublish(false)">Unpublish Selected</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table id="agendaTable"></table></div>
+    </div>
+  </div>
+
+  <!-- STUDENT DASHBOARD VIEW -->
+  <div id="studentView" style="display:none;"></div>
+
+  <!-- SETTINGS & SETUP VIEW -->
+  <div id="settingsView" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h1 style="margin:0; font-size:22px;">⚙️ Setup &amp; Configuration</h1>
+      <button class="btn-ghost" onclick="switchTeacherTab('MAIN')">← Back to Markbook</button>
+    </div>
+    
+    <!-- 1. Global Teacher Settings -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Global Teacher Settings &amp; AI Key</h2>
+        <button class="btn-green" id="saveCfgBtn" onclick="saveGlobalForm()">Save Global Settings</button>
+      </div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Teacher Google Email</label>
+            <input type="email" id="cfgTeacherEmail">
+          </div>
+          <div class="form-group">
+            <label>School Rotation Calendar (Day 1: ABCD / Day 2: EFGH)</label>
+            <select id="cfgRotCal"><option value="">Loading calendars...</option></select>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>AI API Key <span class="badge-ai">AI Only</span></label>
+            <input type="password" id="cfgApiKey" placeholder="Leave blank to keep existing key">
+            <div class="hint" id="apiKeyStatus">Stored privately in Google UserProperties, never in Sheet.</div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>AI Model ID (Gemini) <span class="badge-ai">AI Only</span></label>
+            <input type="text" id="setAiModel" list="aiModelList" placeholder="gemini-3.5-flash-lite">
+            <datalist id="aiModelList">
+              <option value="gemini-3.5-flash-lite">
+              <option value="gemini-3.8-flash">
+              <option value="gemini-3.6-flash">
+              <option value="gemini-3.1-flash-lite">
+              <option value="gemini-4-hydrogen">
+            </datalist>
+            <div class="hint">Change anytime if Google retires or updates a model.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Courses & Classes Manager -->
+    <div class="two-col">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <h2>📚 Courses (Shared Curricula)</h2>
+          <button class="btn-primary" onclick="openCourseModal(null)" style="padding:5px 10px; font-size:13px;">+ Add Course</button>
+        </div>
+        <div class="table-wrap"><table id="coursesManageTable"></table></div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <h2>🏫 Classes / Blocks</h2>
+          <button class="btn-primary" onclick="openClassModal(null)" style="padding:5px 10px; font-size:13px;">+ Add Class</button>
+        </div>
+        <div class="table-wrap"><table id="classesManageTable"></table></div>
+      </div>
+    </div>
+
+    <!-- 3. Active Class Roster Import & Management -->
+    <div class="card">
+      <div class="card-header">
+        <h2 id="rosterCardTitle">PowerSchool Roster Import</h2>
+        <button class="btn-primary" id="importRosterBtn" onclick="submitRosterImport()">Import into Active Class</button>
+      </div>
+      <div class="card-body">
+        <div class="hint" style="margin-bottom:8px;">Paste one student per line (comma or tab-separated): <strong>Full Name, Student Email, Parent Email(s), Target IB Grade</strong></div>
+        <textarea id="rosterPasteBox" rows="3" placeholder="Jane Doe, jane.doe@school.edu, parent.doe@email.com, 6"></textarea>
+      </div>
+      <div class="table-wrap" style="border-top:1px solid var(--border);"><table id="rosterManageTable"></table></div>
+    </div>
+
+    <!-- 3b. Default Grade Boundaries (L4, L3, L2) -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Default Grade Boundaries (L4, L3 &amp; L2)</h2>
+        <button class="btn-green" id="saveDefBoundsBtn" onclick="saveDefaultBoundariesForm()" title="Save initial minimum % thresholds used when creating new assessments">Save Default Boundaries</button>
+      </div>
+      <div class="card-body">
+        <div class="hint" style="margin-bottom:14px;">Set the initial minimum % required for each grade on newly created assessments. You can still tweak boundaries per test in the Markbook.</div>
+        <div class="form-group">
+          <label id="defL4Label">L4 Summative Boundaries (IB 1–7)</label>
+          <div class="b-inputs" id="defBoundsL4"></div>
+        </div>
+        <div class="form-grid" style="margin-top:14px; margin-bottom:0;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label id="defL3Label">L3 Formative Boundaries (Max 3.0)</label>
+            <div class="b-inputs" id="defBoundsL3"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label id="defL2Label">L2 Check-in Boundaries (Max 2.0)</label>
+            <div class="b-inputs" id="defBoundsL2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Email Templates Editor -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Email Templates Editor</h2>
+        <button class="btn-green" id="saveTplBtn" onclick="submitEmailTemplate()">Save Template</button>
+      </div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="form-group"><label>Select Template</label><select id="cfgTplSelect" onchange="loadTemplateIntoEditor()"></select></div>
+          <div class="form-group"><label>Tone Label</label><input type="text" id="cfgTplTone"></div>
+        </div>
+        <div class="form-group"><label>Subject Template</label><input type="text" id="cfgTplSubject"></div>
+        <div class="form-group">
+          <label>Click a field to insert it into the message body:</label>
+          <div>
+            <span class="chip" onclick="insertTag('{{Student_Name}}')">+ Student Name</span>
+            <span class="chip" onclick="insertTag('{{Course_Name}}')">+ Course Name</span>
+            <span class="chip" onclick="insertTag('{{Assessment_Title}}')">+ Assessment</span>
+            <span class="chip" onclick="insertTag('{{Primary_Grade}}')">+ Grade</span>
+            <span class="chip" onclick="insertTag('{{Percent}}')">+ Percent</span>
+            <span class="chip" onclick="insertTag('{{Strong_Topics}}')">+ Strong Topics</span>
+            <span class="chip" onclick="insertTag('{{Weak_Topics}}')">+ Weak Topics</span>
+          </div>
+        </div>
+        <div class="form-group"><label>Body Template</label><textarea id="cfgTplBody" rows="5"></textarea></div>
+      </div>
+    </div>
+
+    <!-- 5. Clear Demo Data -->
+    <div class="card" style="border-color:#fecaca;">
+      <div class="card-header" style="background:var(--red-soft);">
+        <h2 style="color:var(--red);">Start Fresh with Your Own Classes</h2>
+        <button class="btn-red" id="clearDemoBtn" onclick="confirmClearDemoData()">Clear Demo Data</button>
+      </div>
+      <div class="card-body"><span class="hint">Deletes all current students, assessments, questions, scores, and agenda rows. Courses, Classes, Settings, Grade Scales, Taxonomy, and Email Templates are kept.</span></div>
+    </div>
+  </div>
+</main>
+
+<!-- MODALS -->
+<div class="modal-backdrop" id="markModal"><div class="modal">
+  <div class="modal-header"><div><div id="modalStudentName" style="font-size:16px; font-weight:700;"></div><div id="modalAsmName" style="font-size:12px; color:#cbd5e1;"></div></div><button class="btn-ghost" onclick="closeModal('markModal')" style="padding:4px 10px;">✕</button></div>
+  <div class="modal-body"><div class="hint" style="margin-bottom:12px;">Type marks and press <strong>Space</strong>, <strong>Tab</strong>, or <strong>Enter</strong> to jump to the next question.</div><div id="markErrorBox" class="clash-box clash-red" style="display:none; margin-bottom:10px;"></div><div id="modalQuestionsList"></div></div>
+  <div class="modal-footer"><span class="hint" id="modalTotalPreview">Total: 0 / 0</span><div style="display:flex; gap:8px;"><button class="btn-ghost" onclick="closeModal('markModal')">Cancel</button><button class="btn-primary" id="saveMarksBtn" onclick="saveModalMarks()">Save Marks</button></div></div>
+</div></div>
+
+<div class="modal-backdrop" id="newAsmModal"><div class="modal modal-lg">
+  <div class="modal-header"><div id="asmModalTitle" style="font-size:16px; font-weight:700;">Create New Assessment</div><button class="btn-ghost" onclick="closeModal('newAsmModal')" style="padding:4px 10px;">✕</button></div>
+  <div class="modal-body">
+    <div class="form-grid">
+      <div class="form-group"><label>Assessment Title</label><input type="text" id="newAsmTitle" placeholder="e.g., Unit B: Thermal Physics Test"></div>
+      <div class="form-group"><label>Date</label><input type="date" id="newAsmDate"></div>
+      <div class="form-group"><label>Level</label><select id="newAsmLevel" onchange="handleLevelChange()"><option value="L4">L4 (Summative / IB 1–7 &amp; Nido 1–4)</option><option value="L3">L3 (Formative / Nido max 3.0)</option><option value="L2">L2 (Check-in / Nido max 2.0)</option></select></div>
+      <div class="form-group"><label>Entry Mode</label><select id="newAsmMode" onchange="toggleNewAsmMode()"><option value="Question_By_Question">Question by Question</option><option value="Single_Score">Single Total Score</option></select></div>
+    </div>
+    <div id="singleScoreBox" style="display:none; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border); margin-bottom:14px;">
+      <div class="form-grid" style="margin-bottom:0;"><div class="form-group" style="margin-bottom:0;"><label>Total Max Marks</label><input type="number" id="singleMaxMarks" value="10" min="1"></div><div class="form-group" style="margin-bottom:0;"><label>Primary Topic (Optional)</label><select id="singleTopicSelect"></select></div></div>
+    </div>
+    <div id="qBuilderBox">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+        <strong style="font-size:13px;">Questions &amp; Sub-parts</strong>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-primary" id="aiParseBtn" onclick="runAiPdfParse()" style="display:none; padding:4px 10px; font-size:12px; background:#7c3aed; border-color:#7c3aed;" title="Reads the Blank Test Drive URL below and auto-fills questions, marks, Topics, AOs, and Understandings">✨ Auto-Extract from PDF</button>
+          <button class="btn-ghost" onclick="addQBuilderRow()" style="padding:4px 10px; font-size:12px;" title="Add another question or sub-part">+ Add Question</button>
+        </div>
+      </div>
+      <div class="q-builder-row" style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:4px;"><span>Label</span><span>Max</span><span>Topic</span><span>AO</span><span>Paper</span><span>Understandings</span><span></span></div>
+      <div id="qBuilderList"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 180px; gap:12px; margin-top:14px;">
+      <div class="form-group"><label>Blank Test Drive URL (Optional)</label><input type="text" id="newAsmBlankUrl" placeholder="https://drive.google.com/..."></div>
+      <div class="form-group"><label>Mark Scheme Drive URL (Optional)</label><input type="text" id="newAsmMsUrl" placeholder="https://drive.google.com/..."></div>
+      <div class="form-group"><label>Student Visibility</label><select id="newAsmRelease" title="Control when students can view and download test PDFs"><option value="Graded_Only">Once Graded</option><option value="All">Always Visible</option><option value="Hidden">Hidden</option></select></div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <div>
+      <button class="btn-red" id="deleteAsmBtn" style="display:none; padding:6px 12px; font-size:13px;" onclick="confirmDeleteAssessment()" title="Permanently delete this assessment and its scores">🗑️ Delete Assessment</button>
+      <span class="hint" id="asmModalHint">Added to active class.</span>
+    </div>
+    <div style="display:flex; gap:8px;"><button class="btn-ghost" onclick="closeModal('newAsmModal')">Cancel</button><button class="btn-primary" id="createAsmBtn" onclick="submitNewAssessment()">Create Assessment</button></div>
+  </div>
+</div></div>
+
+<div class="modal-backdrop" id="cloneAsmModal"><div class="modal">
+  <div class="modal-header"><div style="font-size:16px; font-weight:700;">📋 Clone Assessment to Linked Block</div><button class="btn-ghost" onclick="closeModal('cloneAsmModal')" style="padding:4px 10px;">✕</button></div>
+  <div class="modal-body">
+    <p class="hint" style="margin-top:0;">Copies this test's questions, topics, AOs, and boundaries to another block of the same course so you can tweak it for Version B without starting from scratch.</p>
+    <div class="form-group"><label>Target Linked Block</label><select id="cloneTargetClassSelect"></select></div>
+  </div>
+  <div class="modal-footer"><span class="hint">Student scores are not copied.</span><div style="display:flex; gap:8px;"><button class="btn-ghost" onclick="closeModal('cloneAsmModal')">Cancel</button><button class="btn-primary" id="confirmCloneBtn" onclick="submitCloneAsm()">Clone Assessment</button></div></div>
+</div></div>
+
+<div class="modal-backdrop" id="emailModal"><div class="modal">
+  <div class="modal-header"><div><div style="font-size:16px; font-weight:700;">Generate Gmail Draft</div><div id="emailModalSub" style="font-size:12px; color:#cbd5e1;"></div></div><button class="btn-ghost" onclick="closeModal('emailModal')" style="padding:4px 10px;">✕</button></div>
+  <div class="modal-body">
+    <div class="form-group"><label>Email Tone / Template</label><select id="emailTemplateSelect" onchange="applyEmailTemplate()"></select></div>
+    <div id="aiEmailControls" style="display:none; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:8px; padding:12px; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+        <strong style="font-size:13px; color:#5b21b6;">✨ AI Personalization <span class="badge-ai">AI Only</span></strong>
+        <button class="btn-primary" id="aiDraftBtn" onclick="runAiEmailDraft()" style="padding:4px 10px; font-size:12px; background:#7c3aed; border-color:#7c3aed;">✨ Generate AI Draft</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:8px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Tone</label>
+          <select id="aiEmailTone">
+            <option value="Celebratory & Warm">Celebratory &amp; Warm</option>
+            <option value="Encouraging & Supportive">Encouraging &amp; Supportive</option>
+            <option value="Constructive & Concerned">Constructive &amp; Concerned</option>
+            <option value="Direct & Urgent">Direct &amp; Urgent</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Impact</label>
+          <select id="aiEmailImpact">
+            <option value="Exceeding Expectations">Exceeding Expectations</option>
+            <option value="Solid & On Track">Solid &amp; On Track</option>
+            <option value="Noticeable Dip">Noticeable Dip</option>
+            <option value="At Risk of Falling Behind">At Risk of Falling Behind</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Aim</label>
+          <select id="aiEmailAim">
+            <option value="Celebrate Achievement">Celebrate Achievement</option>
+            <option value="Highlight Revision Priorities">Highlight Revision Priorities</option>
+            <option value="Invite to Office Hours / Extra Help">Invite to Office Hours</option>
+            <option value="Request Parent-Student Check-in">Request Parent Meeting</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Optional Teacher Notes (e.g., effort in class, missed review, lab work)</label>
+        <input type="text" id="aiEmailNotes" placeholder="Add any personal context for the AI to weave in...">
+      </div>
+    </div>
+    <div class="form-grid"><div class="form-group"><label>To (Parent Emails)</label><input type="text" id="emailTo"></div><div class="form-group"><label>CC (Student Email)</label><input type="text" id="emailCc"></div></div>
+    <div class="form-group"><label>Subject</label><input type="text" id="emailSubject"></div>
+    <div class="form-group"><label>Message Body</label><textarea id="emailBody" rows="7"></textarea></div>
+  </div>
+  <div class="modal-footer"><span class="hint">Saves to Gmail Drafts.</span><div style="display:flex; gap:8px;"><button class="btn-ghost" onclick="closeModal('emailModal')">Cancel</button><button class="btn-green" id="sendDraftBtn" onclick="submitGmailDraft()">Save to Gmail Drafts</button></div></div>
+</div></div>
+
+<div class="modal-backdrop" id="agendaModal"><div class="modal">
+  <div class="modal-header"><div><div style="font-size:16px; font-weight:700;">Edit Lesson Agenda</div><div id="agendaModalSub" style="font-size:12px; color:#cbd5e1;"></div></div><button class="btn-ghost" onclick="closeModal('agendaModal')" style="padding:4px 10px;">✕</button></div>
+  <div class="modal-body">
+    <div class="form-group"><label>Lesson Topic / Focus</label><input type="text" id="agdTopic" placeholder="e.g., Newton's Second Law & Free-Body Diagrams"></div>
+    <div class="form-group">
+      <div style="display:flex; justify-content:space-between; align-items:center;"><label>Resource Links (Title + URL)</label><button class="btn-ghost" onclick="addResourceRow()" style="padding:3px 9px; font-size:12px;">+ Add Link</button></div>
+      <div id="agdResourcesList" style="margin-top:6px;"></div>
+    </div>
+    <div class="form-group"><label>Homework / Preparation</label><textarea id="agdHomework" rows="3"></textarea></div>
+    <label style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; cursor:pointer;"><input type="checkbox" id="agdPublished"> Publish to Students</label>
+  </div>
+  <div class="modal-footer">
+    <button class="btn-ghost" id="copyLinkedBtn" style="display:none; font-size:12px;" onclick="runCopyToLinkedBlocks()" title="Copy this lesson's topic, links, and homework to the matching lesson slot of linked blocks">📋 Copy to Linked Block(s)</button>
+    <div style="display:flex; gap:8px;"><button class="btn-ghost" onclick="closeModal('agendaModal')">Cancel</button><button class="btn-primary" id="saveAgdBtn" onclick="submitAgendaEdit()">Save Lesson</button></div>
+  </div>
+</div></div>
+
+<div class="modal-backdrop" id="postCalModal"><div class="modal">
+  <div class="modal-header"><div><div style="font-size:16px; font-weight:700;">📅 Post Assessment &amp; Clash Check</div><div style="font-size:12px; color:#cbd5e1;">Scans this class's Grade-Level Calendar guest lists.</div></div><button class="btn-ghost" onclick="closeModal('postCalModal')" style="padding:4px 10px;">✕</button></div>
+  <div class="modal-body">
+    <div class="form-grid"><div class="form-group"><label>Event Title</label><input type="text" id="calEvTitle"></div><div class="form-group"><label>Assessment Date</label><input type="date" id="calEvDate"></div></div>
+    <div style="margin-bottom:12px;"><button class="btn-primary" id="runClashBtn" onclick="runClashCheck()">🔍 Check Student Clashes on This Date</button></div>
+    <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; margin-bottom:12px; cursor:pointer;">
+      <input type="checkbox" id="calAddToAgenda">
+      Also add this assessment to this class's Daily Agenda (if that date is synced)
+    </label>
+    <div id="clashResultsBox"></div>
+  </div>
+  <div class="modal-footer"><span class="hint">Creates all-day event &amp; invites active class.</span><div style="display:flex; gap:8px;"><button class="btn-ghost" onclick="closeModal('postCalModal')">Cancel</button><button class="btn-green" id="confirmPostCalBtn" onclick="submitPostToCalendar()">Post &amp; Invite Class</button></div></div>
+</div></div>
+
+<div class="modal-backdrop" id="editStudentModal"><div class="modal">
+  <div class="modal-header"><div style="font-size:16px; font-weight:700;">Edit Student Details</div><button class="btn-ghost" onclick="closeModal('editStudentModal')" style="padding:4px 10px;">✕</button></div>
+  <div class="modal-body">
+    <div class="form-grid">
+      <div class="form-group"><label>Full Name</label><input type="text" id="edStuName"></div>
+      <div class="form-group"><label>Student Email</label><input type="email" id="edStuEmail"></div>
+      <div class="form-group"><label>Parent Email(s)</label><input type="text" id="edStuParents"></div>
+      <div class="form-group"><label>Target IB Grade</label><input type="number" id="edStuTarget" min="1" max="7"></div>
+      <div class="form-group"><label>Course Level</label><select id="edStuLevel"><option value="HL">HL</option><option value="SL">SL</option></select></div>
+    </div>
+  </div>
+  <div class="modal-footer"><button class="btn-red" onclick="confirmRemoveStudent()" style="padding:6px 12px; font-size:13px;">Archive Student</button><div style="display:flex; gap:8px;"><button class="btn-ghost" onclick="closeModal('editStudentModal')">Cancel</button><button class="btn-primary" id="saveStuBtn" onclick="submitEditStudent()">Save Changes</button></div></div>
+</div></div>
+
+<div class="modal-backdrop" id="courseModal"><div class="modal modal-lg">
+  <div class="modal-header"><div style="font-size:16px; font-weight:700;" id="courseModalTitle">Course Settings</div><button class="btn-ghost" onclick="closeModal('courseModal')" style="padding:4px 10px;">✕</button></div>
+  <div class="modal-body">
+    <div class="form-group"><label>Course Name (e.g., IB Physics HL G11, IB Chem SL)</label><input type="text" id="edCourseName"></div>
+    <div class="form-grid">
+      <div class="form-group"><label>Global IB Alert Threshold (Red ≤)</label><input type="number" id="edCourseAlert" min="1" max="7" value="4"></div>
+      <div class="form-group"><label>Question Difficulty Alert % (Red &lt;)</label><input type="number" id="edCourseQAlert" min="0" max="100" value="60"></div>
+    </div>
+    <div class="form-group"><label>Course Spec PDF Drive URL <span class="badge-ai">AI Only</span></label><input type="text" id="edCourseSpec" placeholder="https://drive.google.com/..."></div>
+
+    <div id="courseTopicsSection" style="border-top:1px solid var(--border); margin-top:14px; padding-top:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+        <strong style="font-size:13px;">Course Topics (Used in Assessment Dropdowns &amp; Analytics)</strong>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-primary" id="aiExtractTopicsBtn" onclick="runAiExtractTopics()" style="display:none; padding:4px 10px; font-size:12px; background:#7c3aed; border-color:#7c3aed;" title="Reads the Course Spec PDF URL above and extracts all syllabus topics">✨ Extract from Spec PDF</button>
+          <button class="btn-ghost" onclick="addCourseTopicRow('', '')" style="padding:4px 10px; font-size:12px;">+ Add Topic</button>
+        </div>
+      </div>
+      <div id="courseTopicsNewHint" class="hint" style="display:none; padding:8px 0;">Save this new course first, then click ✏️ to customize its Topics, AOs, and Papers.</div>
+      <div id="courseTopicsList" style="max-height:175px; overflow-y:auto; padding-right:4px;"></div>
+
+      <div id="courseAoPaperGrid" class="form-grid" style="border-top:1px solid var(--border); margin-top:14px; padding-top:14px; margin-bottom:0;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:13px;">Assessment Objectives (AOs)</strong>
+            <button class="btn-ghost" onclick="addCourseTaxRow('courseAosList', '', '', 'e.g., AO1', 'Description')" style="padding:3px 9px; font-size:12px;" title="Add an Assessment Objective">+ Add AO</button>
+          </div>
+          <div id="courseAosList" style="max-height:130px; overflow-y:auto;"></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:13px;">Papers / Components</strong>
+            <button class="btn-ghost" onclick="addCourseTaxRow('coursePapersList', '', '', 'e.g., 1A', 'Paper Name')" style="padding:3px 9px; font-size:12px;" title="Add a paper or component">+ Add Paper</button>
+          </div>
+          <div id="coursePapersList" style="max-height:130px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer"><span class="hint">Shared across all blocks linked to this course.</span><div style="display:flex; gap:8px;"><button class="btn-ghost" onclick="closeModal('courseModal')">Cancel</button><button class="btn-primary" id="saveCourseBtn" onclick="submitCourseForm()">Save Course</button></div></div>
+</div></div>
+
+<div class="modal-backdrop" id="classModal"><div class="modal">
+  <div class="modal-header"><div style="font-size:16px; font-weight:700;" id="classModalTitle">Class / Block Settings</div><button class="btn-ghost" onclick="closeModal('classModal')" style="padding:4px 10px;">✕</button></div>
+  <div class="modal-body">
+    <div class="form-grid">
+      <div class="form-group"><label>Class Name (e.g., Physics HL1 - Block C)</label><input type="text" id="edClassName"></div>
+      <div class="form-group"><label>Linked Course</label><select id="edClassCourse"></select></div>
+      <div class="form-group"><label>Rotation Block Letter (A–H)</label><input type="text" id="edClassBlock" maxlength="1" style="text-transform:uppercase; font-weight:700;"></div>
+      <div class="form-group"><label>Grade-Level Assessment Calendar</label><select id="edClassCal"></select></div>
+    </div>
+  </div>
+  <div class="modal-footer"><span class="hint">Blocks sharing a Course can copy agendas &amp; clone tests.</span><div style="display:flex; gap:8px;"><button class="btn-ghost" onclick="closeModal('classModal')">Cancel</button><button class="btn-primary" id="saveClassBtn" onclick="submitClassForm()">Save Class</button></div></div>
+</div></div>
+<div class="modal-backdrop" id="tutorialModal"><div class="modal">
+  <div class="modal-header">
+    <div>
+      <div id="tutStepTitle" style="font-size:16px; font-weight:700;">Welcome to USM</div>
+      <div id="tutStepCounter" style="font-size:12px; color:#cbd5e1;">Step 1 of 6</div>
+    </div>
+    <button class="btn-ghost" onclick="closeTutorialModal()" style="padding:4px 10px;">✕</button>
+  </div>
+  <div class="modal-body" id="tutStepBody" style="line-height:1.55; font-size:14px;"></div>
+  <div class="modal-footer">
+    <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer;">
+      <input type="checkbox" id="tutDontShowAgain" onchange="localStorage.setItem('usm_tut_seen', this.checked ? '1' : '')">
+      Don't auto-open on startup
+    </label>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-ghost" id="tutPrevBtn" onclick="stepTutorial(-1)">← Back</button>
+      <button class="btn-primary" id="tutNextBtn" onclick="stepTutorial(1)">Next →</button>
+    </div>
+  </div>
+</div></div>
+<div class="modal-backdrop" id="whatsNewModal"><div class="modal">
+  <div class="modal-header">
+    <div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="badge" id="wnVersionBadge" style="background:var(--green);">v1.0</span>
+        <span id="wnDate" style="font-size:12px; color:#cbd5e1;"></span>
+      </div>
+      <div id="wnTitle" style="font-size:16px; font-weight:700; margin-top:4px;">What's New in USM</div>
+    </div>
+    <button class="btn-ghost" onclick="dismissWhatsNew()" style="padding:4px 10px;">✕</button>
+  </div>
+  <div class="modal-body" style="font-size:14px; line-height:1.55;">
+    <ul id="wnNotesList" style="padding-left:20px; margin:0 0 12px 0;"></ul>
+    <div id="wnLinkWrap" style="display:none; margin-top:10px;">
+      <a id="wnLink" href="#" target="_blank" class="res-link" style="font-size:13px; padding:6px 12px;">View Full Release Notes ↗</a>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <span class="hint">Staff update notification</span>
+    <button class="btn-primary" onclick="dismissWhatsNew()">Got it</button>
+  </div>
+</div></div>
+
+<script>
+  (function() {
+    const nativeRun = google.script.run;
+    function makeRunner(successFn, failureFn, userObj) {
+      return new Proxy({}, {
+        get: function(_, prop) {
+          if (prop === 'withSuccessHandler') return function(fn) { return makeRunner(fn, failureFn, userObj); };
+          if (prop === 'withFailureHandler') return function(fn) { return makeRunner(successFn, fn, userObj); };
+          if (prop === 'withUserObject') return function(obj) { return makeRunner(successFn, failureFn, obj); };
+          return function() {
+            const args = Array.prototype.slice.call(arguments);
+            let runner = nativeRun;
+            if (successFn) runner = runner.withSuccessHandler(successFn);
+            if (failureFn) runner = runner.withFailureHandler(failureFn);
+            if (userObj !== undefined) runner = runner.withUserObject(userObj);
+            if (typeof nativeRun.runUSM === 'function') {
+              return runner.runUSM(String(prop), args);
+            }
+            return runner[prop].apply(runner, args);
+          };
+        }
+      });
+    }
+    try { google.script.run = makeRunner(null, null, undefined); } catch (e) {}
+  })();
+  let APP = null, currentBoundaries = {}, activeModalStudentId = null, activeEmailContext = null;
+  let activeAgendaId = null, selectedStudentAsmId = null, activeEditStudentId = null;
+  let activeEditCourseId = null, activeEditClassId = null;
+  let activeSection = 'MAIN', studentTab = 'PROGRESS', cachedCalendars = null;
+  let editingAssessmentId = null, editingSingleQuestionId = '';
+
+  window.onload = function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('syncStartDate').value = today;
+    document.getElementById('syncEndDate').value = new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
+    loadClassData(null);
+  };
+
+  function loadClassData(classId, selectAsmId) {
+    document.getElementById('loading').style.display = 'block';
+    google.script.run
+      .withSuccessHandler(data => initApp(data, selectAsmId))
+      .withFailureHandler(err => { document.getElementById('loading').innerText = 'Error: ' + err.message; })
+      .getAppData(classId);
+  }
+
+  function switchClass(newClassId) {
+    selectedStudentAsmId = null;
+    loadClassData(newClassId);
+  }
+
+  function getActiveClassId() { return APP && APP.activeClass ? APP.activeClass.Class_ID : ''; }
+
+  function initApp(data, selectAsmId) {
+    APP = data;
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('roleBadge').innerText = APP.isTeacher ? 'Teacher' : 'Student';
+
+    const classSel = document.getElementById('classSelect');
+    if (APP.classes && APP.classes.length > 0) {
+      classSel.style.display = 'inline-block';
+      classSel.innerHTML = APP.classes.map(c => `<option value="${c.Class_ID}">${c.Class_Name}</option>`).join('');
+      if (APP.activeClass) classSel.value = APP.activeClass.Class_ID;
+    }
+
+    const showDemo = APP.isTeacher && String(APP.config.Demo_Mode).toUpperCase() === 'TRUE';
+    document.getElementById('demoBanner').style.display = showDemo ? 'flex' : 'none';
+
+    if (APP.isTeacher) {
+      document.getElementById('teacherControls').style.display = 'flex';
+      populateSelects(selectAsmId);
+    }
+    renderApp();
+    const verBadge = document.getElementById('versionBadge');
+  if (verBadge && APP.isTeacher && APP.releaseInfo) {
+    verBadge.innerText = APP.releaseInfo.version;
+    verBadge.style.display = 'inline-block';
+  }
+  const willShowTour = showDemo && !localStorage.getItem('usm_tut_seen') && !window._usmTutShown;
+  if (willShowTour) {
+    window._usmTutShown = true;
+    openTutorialModal(0);
+  } else if (APP.showReleasePopup && APP.releaseInfo && localStorage.getItem('usm_seen_ver') !== APP.releaseInfo.version && !window._usmWnShown) {
+    window._usmWnShown = true;
+    openWhatsNewModal();
+  }
+}
+
+function openWhatsNewModal() {
+  const rel = APP && APP.releaseInfo;
+  if (!rel) return;
+  document.getElementById('wnVersionBadge').innerText = rel.version || '';
+  document.getElementById('wnDate').innerText = rel.date || '';
+  document.getElementById('wnTitle').innerText = rel.title || "What's New in USM";
+  const notes = Array.isArray(rel.notes) ? rel.notes : [];
+  document.getElementById('wnNotesList').innerHTML = notes.map(function(n) {
+    return '<li style="margin-bottom:6px;">' + escHtml(n) + '</li>';
+  }).join('');
+  const linkWrap = document.getElementById('wnLinkWrap');
+  const linkEl = document.getElementById('wnLink');
+  const safeReleaseUrl = safeHttpUrl(rel.linkUrl);
+  if (safeReleaseUrl) {
+    linkEl.href = safeReleaseUrl;
+    linkEl.innerText = rel.linkLabel || 'View Full Release Notes ↗';
+    linkWrap.style.display = 'block';
+  } else {
+    linkWrap.style.display = 'none';
+  }
+  document.getElementById('whatsNewModal').classList.add('open');
+}
+
+function dismissWhatsNew() {
+  closeModal('whatsNewModal');
+  const ver = APP && APP.releaseInfo && APP.releaseInfo.version;
+  if (!ver) return;
+  APP.showReleasePopup = false;
+  try { localStorage.setItem('usm_seen_ver', ver); } catch (e) {}
+  google.script.run.acknowledgeRelease(ver);
+}
+
+  function populateSelects(selectAsmId) {
+    const viewAs = document.getElementById('viewAsSelect');
+    const prevView = viewAs.value;
+    viewAs.innerHTML = '<option value="TEACHER">View As: Teacher</option>' +
+      APP.students.map(s => `<option value="${s.Student_ID}">Student: ${s.Full_Name}</option>`).join('');
+    viewAs.value = Array.from(viewAs.options).some(o => o.value === prevView) ? prevView : 'TEACHER';
+
+    const asmSel = document.getElementById('assessmentSelect');
+    const prevAsm = selectAsmId || asmSel.value;
+    asmSel.innerHTML = APP.assessments.map(a => `<option value="${a.Assessment_ID}">${a.Title} (${a.Level} • ${a.Date})</option>`).join('');
+    if (prevAsm && Array.from(asmSel.options).some(o => o.value === prevAsm)) asmSel.value = prevAsm;
+  }
+
+  function switchTeacherTab(tab) {
+    document.getElementById('viewAsSelect').value = 'TEACHER';
+    activeSection = tab;
+    renderApp();
+  }
+
+  function renderApp() {
+    ['teacherView', 'agendaView', 'studentView', 'settingsView'].forEach(id => document.getElementById(id).style.display = 'none');
+    ['navMarkbook', 'navAgenda', 'navSettings'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('active'); });
+
+    const mode = APP.isTeacher ? document.getElementById('viewAsSelect').value : (APP.students[0]?.Student_ID || '');
+    if (mode !== 'TEACHER') {
+      document.getElementById('studentView').style.display = 'block';
+      renderStudentView(mode);
+      return;
+    }
+
+    if (activeSection === 'SETTINGS') {
+      document.getElementById('navSettings').classList.add('active');
+      document.getElementById('settingsView').style.display = 'block';
+      populateSettingsForm();
+    } else if (activeSection === 'AGENDA') {
+      document.getElementById('navAgenda').classList.add('active');
+      document.getElementById('agendaView').style.display = 'block';
+      renderTeacherAgenda();
+    } else {
+      document.getElementById('navMarkbook').classList.add('active');
+      document.getElementById('teacherView').style.display = 'block';
+      loadCurrentBoundaries();
+      renderMarkbook();
+    }
+  }
+
+  function getSelectedAssessment() {
+    const id = document.getElementById('assessmentSelect').value;
+    return APP.assessments.find(a => a.Assessment_ID === id) || APP.assessments[0];
+  }
+
+  function getBoundariesForAsm(asm) {
+    try { if (asm && asm.Boundaries_JSON) return JSON.parse(asm.Boundaries_JSON); } catch (e) {}
+    if (asm && asm.Level === 'L3') return JSON.parse(APP.config.Default_L3_Boundaries);
+    if (asm && asm.Level === 'L2') return JSON.parse(APP.config.Default_L2_Boundaries);
+    const b = {}; APP.gradeScales.forEach(g => b[String(g.Primary_Grade)] = Number(g.Default_Min_Percent)); return b;
+  }
+
+  function loadCurrentBoundaries() {
+    const asm = getSelectedAssessment();
+    if (!asm) return;
+    currentBoundaries = getBoundariesForAsm(asm);
+    const scaleLabel = asm.Level === 'L4' ? (APP.config.Primary_Scale_Name || 'IB') + ' (1–7)' : (APP.config.Secondary_Scale_Name || 'Nido') + (asm.Level === 'L3' ? ' (Max 3.0)' : ' (Max 2.0)');
+    document.getElementById('boundariesTitle').innerText = `Variable Grade Boundaries — ${scaleLabel}`;
+    renderBoundaryInputs();
+  }
+
+  function calcGradeFromBoundaries(percent, boundaries) {
+    const keys = Object.keys(boundaries).sort((a, b) => Number(b) - Number(a));
+    for (let k of keys) { if (percent >= Number(boundaries[k])) return k; }
+    return keys[keys.length - 1] || '1';
+  }
+
+  function mapSecondaryGrade(primaryGrade) {
+    const row = APP.gradeScales.find(g => Number(g.Primary_Grade) === Number(primaryGrade));
+    return row ? row.Secondary_Grade : '—';
+  }
+
+  function calcDistanceToNext(earned, maxTotal, currentGradeKey, boundaries) {
+    const keysAsc = Object.keys(boundaries).sort((a, b) => Number(a) - Number(b));
+    const idx = keysAsc.findIndex(k => Number(k) === Number(currentGradeKey));
+    if (idx === -1 || idx === keysAsc.length - 1) return 'Top Grade';
+    const nextKey = keysAsc[idx + 1];
+    const targetPct = Number(boundaries[nextKey]);
+    return `+${Math.max(1, Math.ceil((targetPct / 100) * maxTotal) - earned)}m (+${Math.max(0.1, (targetPct - (earned / maxTotal) * 100).toFixed(1))}%) → ${nextKey}`;
+  }
+
+  function getQuestionCellStyle(marks, max) {
+    if (marks === '' || marks === null || marks === undefined) return '';
+    const pct = (Number(marks) / Number(max)) * 100;
+    const alertPct = Number(APP.activeCourse.Question_Alert_Percent || 60);
+    if (pct >= 99.9) return 'background:#ffffff;';
+    if (pct < alertPct) return 'background:#fee2e2; color:#991b1b; font-weight:600;';
+    return 'background:#eff6ff; color:#1e40af;';
+  }
+
+  function jumpToStudentDeepDive(studentId) {
+    activeSection = 'MAIN'; studentTab = 'PROGRESS';
+    document.getElementById('viewAsSelect').value = studentId;
+    selectedStudentAsmId = null; renderApp();
+  }
+
+  /* --- MARKBOOK --- */
+  function renderMarkbook() {
+    document.getElementById('markbookHeaderTitle').innerText = `${APP.activeClass ? APP.activeClass.Class_Name : 'Class'} — Markbook`;
+    const asm = getSelectedAssessment();
+    const postBtn = document.getElementById('postCalBtn');
+    const cloneBtn = document.getElementById('cloneAsmBtn');
+    const editBtn = document.getElementById('editAsmBtn');
+    const filesEl = document.getElementById('teacherAsmFiles');
+
+    if (!asm) {
+      document.getElementById('asmLevelBadge').innerText = '';
+      if (filesEl) filesEl.innerHTML = '';
+      postBtn.style.display = 'none'; cloneBtn.style.display = 'none'; editBtn.style.display = 'none';
+      document.getElementById('markbookTable').innerHTML = `<tr><td style="padding:30px; color:var(--muted);">No assessments in this class yet. Click <strong>+ New Assessment</strong> above.</td></tr>`;
+      return;
+    }
+
+    const isL4 = asm.Level === 'L4';
+    document.getElementById('asmLevelBadge').innerText = asm.Level;
+    if (filesEl) {
+      let fHtml = '';
+      if (asm.Blank_Test_URL) fHtml += '<a href="' + asm.Blank_Test_URL + '" target="_blank" class="res-link" title="Open or download Blank Test PDF">📄 Blank Test ↗</a>';
+      if (asm.Mark_Scheme_URL) fHtml += '<a href="' + asm.Mark_Scheme_URL + '" target="_blank" class="res-link" title="Open or download Mark Scheme PDF">✅ Mark Scheme ↗</a>';
+      filesEl.innerHTML = fHtml;
+    }
+    postBtn.style.display = (asm.Level === 'L3' || asm.Level === 'L4') ? 'inline-block' : 'none';
+    cloneBtn.style.display = (APP.linkedClasses && APP.linkedClasses.length > 0) ? 'inline-block' : 'none';
+    editBtn.style.display = 'inline-block';
+
+    const qs = APP.questions.filter(q => q.Assessment_ID === asm.Assessment_ID);
+    const maxTotal = qs.reduce((sum, q) => sum + Number(q.Max_Marks), 0);
+    const primaryName = APP.config.Primary_Scale_Name || 'IB';
+    const secondaryName = APP.config.Secondary_Scale_Name || 'Nido';
+    const alertThreshold = Number(APP.activeCourse.Global_Alert_Threshold || 4);
+
+    let html = `<thead><tr><th class="left">Student</th><th>Target</th>`;
+    qs.forEach(q => {
+      html += `<th title="Topic: ${q.Topic_Code} | ${q.AO_Code} | Paper ${q.Paper_Code}${q.Understandings ? ' | ' + q.Understandings : ''}">Q${q.Q_Label}<span class="q-meta">/${q.Max_Marks}${q.Topic_Code ? ' • ' + q.Topic_Code : ''}</span></th>`;
+    });
+    html += `<th>Total (/${maxTotal})</th><th>%</th><th>${primaryName}</th><th>${secondaryName}</th><th>To Next Grade</th><th>Actions</th></tr></thead><tbody>`;
+
+    const gradeCounts = {}, qSums = {}, qCounts = {};
+    Object.keys(currentBoundaries).forEach(g => gradeCounts[g] = 0);
+    qs.forEach(q => { qSums[q.Question_ID] = 0; qCounts[q.Question_ID] = 0; });
+
+    if (APP.students.length === 0) {
+      html += `<tr><td colspan="${qs.length + 8}" style="padding:24px; color:var(--muted);">No students in this class yet. Open <strong>⚙️ Settings</strong> to import your roster.</td></tr>`;
+    }
+
+    APP.students.forEach(stu => {
+      let earned = 0, hasAny = false, rowCells = '';
+      qs.forEach(q => {
+        const sc = APP.scores.find(s => s.Assessment_ID === asm.Assessment_ID && s.Student_ID === stu.Student_ID && s.Question_ID === q.Question_ID);
+        const val = sc && sc.Marks_Awarded !== '' ? Number(sc.Marks_Awarded) : '';
+        if (val !== '') { earned += val; hasAny = true; qSums[q.Question_ID] += val; qCounts[q.Question_ID] += 1; }
+        rowCells += `<td style="${getQuestionCellStyle(val, q.Max_Marks)}">${val === '' ? '—' : val}</td>`;
+      });
+
+      const pct = hasAny && maxTotal > 0 ? (earned / maxTotal) * 100 : null;
+      const gradeKey = pct !== null ? calcGradeFromBoundaries(pct, currentBoundaries) : null;
+      if (gradeKey !== null) gradeCounts[gradeKey] = (gradeCounts[gradeKey] || 0) + 1;
+
+      let ibCell = '—', nidoCell = '—';
+      if (gradeKey !== null) {
+        if (isL4) {
+          const gNum = Number(gradeKey);
+          ibCell = `<span class="pill ${gNum <= alertThreshold ? 'pill-red' : (gNum >= Number(stu.Target_Grade || 7) ? 'pill-green' : 'pill-blue')}">${gradeKey}</span>`;
+          nidoCell = mapSecondaryGrade(gradeKey);
+        } else {
+          const gNum = Number(gradeKey), maxCap = asm.Level === 'L3' ? 3.0 : 2.0;
+          nidoCell = `<span class="pill ${gNum >= maxCap ? 'pill-green' : (gNum <= 1.0 ? 'pill-red' : 'pill-blue')}">${gradeKey}</span>`;
+        }
+      }
+
+      html += `<tr class="clickable" onclick="openMarkModal('${stu.Student_ID}')">
+        <td class="left"><strong>${stu.Full_Name}</strong></td><td>${stu.Target_Grade || '—'}</td>${rowCells}
+        <td><strong>${hasAny ? earned : '—'}</strong></td><td>${pct !== null ? pct.toFixed(1) + '%' : '—'}</td>
+        <td>${ibCell}</td><td>${nidoCell}</td>
+        <td style="font-size:12px; color:var(--muted);">${gradeKey !== null ? calcDistanceToNext(earned, maxTotal, gradeKey, currentBoundaries) : '—'}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn-icon" onclick="event.stopPropagation(); jumpToStudentDeepDive('${stu.Student_ID}')" title="Student Deep-Dive">👤</button>
+          <button class="btn-icon" onclick="event.stopPropagation(); openEmailModal('${stu.Student_ID}')" title="Draft Gmail">✉️</button>
+        </td></tr>`;
+    });
+
+    html += `</tbody><tfoot><tr style="background:#f8fafc; font-weight:700;"><td class="left" colspan="2">Class Question Avg %</td>`;
+    qs.forEach(q => {
+      const avgPct = qCounts[q.Question_ID] > 0 ? ((qSums[q.Question_ID] / qCounts[q.Question_ID]) / Number(q.Max_Marks)) * 100 : null;
+      const alertPct = Number(APP.activeCourse.Question_Alert_Percent || 60);
+      html += `<td style="${avgPct !== null && avgPct < alertPct ? 'background:#fecaca; color:#991b1b;' : ''}">${avgPct !== null ? avgPct.toFixed(0) + '%' : '—'}</td>`;
+    });
+    document.getElementById('markbookTable').innerHTML = html + `<td colspan="6"></td></tr></tfoot>`;
+    renderHistogram(gradeCounts);
+  }
+
+  function toggleBoundaries() { const el = document.getElementById('boundariesPanel'); el.style.display = el.style.display === 'none' ? 'block' : 'none'; }
+  function renderBoundaryInputs() {
+    document.getElementById('boundaryInputs').innerHTML = Object.keys(currentBoundaries).sort((a,b)=>Number(b)-Number(a)).map(g =>
+      `<div class="b-item"><label>${g}</label><input type="number" min="0" max="100" value="${currentBoundaries[g]}" oninput="currentBoundaries['${g}']=Number(this.value); renderMarkbook();"></div>`
+    ).join('');
+  }
+  function renderHistogram(gradeCounts) {
+    const grades = Object.keys(currentBoundaries).sort((a,b)=>Number(a)-Number(b)), maxC = Math.max(1, ...Object.values(gradeCounts));
+    document.getElementById('histogram').innerHTML = grades.map(g => {
+      const c = gradeCounts[g] || 0;
+      return `<div class="bar-col"><div class="bar-count">${c}</div><div class="bar" style="height:${Math.round((c/maxC)*80)}px;"></div><div class="bar-label">${g}</div></div>`;
+    }).join('');
+  }
+  function saveBoundaries() {
+    const btn = document.getElementById('saveBoundariesBtn'); btn.innerText = 'Saving...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(data => {
+      APP = data; btn.innerText = 'Saved ✓'; setTimeout(() => { btn.innerText = 'Save Boundaries'; btn.disabled = false; }, 1200);
+    }).withFailureHandler(err => { handleAppError(err, btn, 'Save Boundaries'); })
+      .updateAssessmentBoundaries(getActiveClassId(), getSelectedAssessment().Assessment_ID, currentBoundaries);
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  /* --- CLONE ASSESSMENT TO LINKED BLOCK --- */
+  function openCloneAsmModal() {
+    document.getElementById('cloneTargetClassSelect').innerHTML = APP.linkedClasses.map(c => `<option value="${c.Class_ID}">${c.Class_Name} (Block ${c.Block_Letter})</option>`).join('');
+    document.getElementById('cloneAsmModal').classList.add('open');
+  }
+  function submitCloneAsm() {
+    const targetId = document.getElementById('cloneTargetClassSelect').value;
+    const btn = document.getElementById('confirmCloneBtn'); btn.innerText = 'Cloning...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(() => {
+      btn.innerText = 'Cloned ✓'; setTimeout(() => { btn.innerText = 'Clone Assessment'; btn.disabled = false; closeModal('cloneAsmModal'); }, 1200);
+    }).withFailureHandler(err => { handleAppError(err, btn, 'Clone Assessment'); })
+      .cloneAssessmentToClass(getSelectedAssessment().Assessment_ID, targetId);
+  }
+
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(url) {
+    const clean = String(url || '').trim();
+    return /^https?:\/\//i.test(clean) ? clean : '';
+  }
+
+  /* --- DAILY AGENDA --- */
+  function parseResources(s) { try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function renderResourceLinksHtml(s) {
+    const list = parseResources(s);
+    const links = list.map(r => {
+      const href = safeHttpUrl(r.url);
+      if (!href) return '';
+      return `<a class="res-link" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">${escHtml(r.title || href)} ↗</a>`;
+    }).filter(Boolean);
+    return links.length ? links.join('') : '<span class="hint">—</span>';
+  }
+
+  function renderTeacherAgenda() {
+    const today = new Date().toISOString().split('T')[0];
+    const rem = APP.agenda.filter(a => String(a.Date) >= today).length;
+    document.getElementById('remainingLessonsText').innerText = `${APP.activeClass ? APP.activeClass.Class_Name : ''} (Block ${APP.activeClass ? APP.activeClass.Block_Letter : '?'}) • ${rem} upcoming lesson(s) (${APP.agenda.length} total).`;
+
+    if (APP.agenda.length === 0) {
+      document.getElementById('agendaTable').innerHTML = `<tr><td style="padding:28px; color:var(--muted);">No lessons synced yet for this class. Pick a date range above and click <strong>🔄 Sync Dates</strong>.</td></tr>`;
+      return;
+    }
+
+    let html = `<thead><tr><th style="width:36px;"><input type="checkbox" onclick="document.querySelectorAll('.agd-chk').forEach(c=>c.checked=this.checked)"></th><th class="left">Date &amp; Day</th><th class="left">Topic / Lesson Plan</th><th class="left">Resources</th><th class="left">Homework</th><th>Status</th><th>Edit</th></tr></thead><tbody>`;
+    APP.agenda.forEach(a => {
+      const isPub = a.Published === true || String(a.Published).toUpperCase() === 'TRUE';
+      html += `<tr><td><input type="checkbox" class="agd-chk" value="${escHtml(a.Agenda_ID)}"></td>
+        <td class="left" style="white-space:nowrap;"><strong>${escHtml(a.Date)}</strong><span class="q-meta">${escHtml(a.Day_Label)}</span></td>
+        <td class="left">${a.Topic_Title ? escHtml(a.Topic_Title) : '<span class="hint">Click Edit to add topic...</span>'}</td>
+        <td class="left">${renderResourceLinksHtml(a.Resources_JSON)}</td>
+        <td class="left" style="font-size:13px;">${a.Homework ? escHtml(a.Homework) : '<span class="hint">—</span>'}</td>
+        <td><span class="pill ${isPub ? 'pill-green' : 'pill-gray'}">${isPub ? 'Published' : 'Draft'}</span></td>
+        <td><button class="btn-icon" onclick="openAgendaModal('${escHtml(a.Agenda_ID)}')">✏️</button></td></tr>`;
+    });
+    document.getElementById('agendaTable').innerHTML = html + '</tbody>';
+  }
+
+  function runAgendaSync() {
+    const start = document.getElementById('syncStartDate').value, end = document.getElementById('syncEndDate').value;
+    if (!start || !end) { alert('Select start and end dates.'); return; }
+    const btn = document.getElementById('syncAgendaBtn'); btn.innerText = 'Syncing...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(data => {
+      APP = data; btn.innerText = `Added ${data.addedAgendaCount} ✓`; renderTeacherAgenda();
+      setTimeout(() => { btn.innerText = '🔄 Sync Dates'; btn.disabled = false; }, 1500);
+    }).withFailureHandler(err => { handleAppError(err, btn, '🔄 Sync Dates'); })
+      .generateAgendaFromCalendar(getActiveClassId(), start, end);
+  }
+
+  function runAgendaRescan() {
+    const start = document.getElementById('syncStartDate').value, end = document.getElementById('syncEndDate').value;
+    if (!start || !end) { alert('Select start and end dates.'); return; }
+    if (!confirm(`Rescan rotation from ${start} to ${end} for ${APP.activeClass.Class_Name}? Existing lessons from ${start} onward will shift onto the updated dates.`)) return;
+    const btn = document.getElementById('rescanAgendaBtn'); btn.innerText = 'Rescanning...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(data => {
+      APP = data; btn.innerText = `Shifted ${data.shiftedCount} ✓`; renderTeacherAgenda();
+      setTimeout(() => { btn.innerText = '🔁 Rescan & Shift'; btn.disabled = false; }, 1800);
+    }).withFailureHandler(err => { handleAppError(err, btn, '🔁 Rescan & Shift'); })
+      .rescanAndShiftAgenda(getActiveClassId(), start, end);
+  }
+
+  function openAgendaModal(agendaId) {
+    activeAgendaId = agendaId;
+    const item = APP.agenda.find(function(a) { return a.Agenda_ID === agendaId; });
+    if (!item) return;
+    document.getElementById('agendaModalSub').innerText = item.Date + ' • ' + item.Day_Label;
+    document.getElementById('agdTopic').value = item.Topic_Title || '';
+    document.getElementById('agdHomework').value = item.Homework || '';
+    document.getElementById('agdPublished').checked = item.Published === true || String(item.Published).toUpperCase() === 'TRUE';
+    document.getElementById('copyLinkedBtn').style.display = (APP.linkedClasses && APP.linkedClasses.length > 0) ? 'inline-block' : 'none';
+
+    const listEl = document.getElementById('agdResourcesList');
+    listEl.innerHTML = '';
+    const res = parseResources(item.Resources_JSON);
+    if (res.length === 0) addResourceRow('', '');
+    else res.forEach(function(r) { addResourceRow(r.title, r.url); });
+    document.getElementById('agendaModal').classList.add('open');
+  }
+
+  function addResourceRow(title, url) {
+    const div = document.createElement('div');
+    div.className = 'res-builder-row';
+    const safeTitle = String(title || '').replace(/"/g, '&quot;');
+    const safeUrl = String(url || '').replace(/"/g, '&quot;');
+    div.innerHTML = '<input type="text" class="res-title" value="' + safeTitle + '" placeholder="Title (e.g., Newton\'s Laws Slides)">' +
+      '<input type="url" class="res-url" value="' + safeUrl + '" placeholder="https://...">' +
+      '<button class="btn-ghost" onclick="this.parentElement.remove()" style="padding:4px 8px; color:var(--red);">✕</button>';
+    document.getElementById('agdResourcesList').appendChild(div);
+  }
+
+  function submitAgendaEdit() {
+    const resources = [];
+    document.querySelectorAll('#agdResourcesList .res-builder-row').forEach(function(r) {
+      const url = r.querySelector('.res-url').value.trim();
+      if (url) resources.push({ title: r.querySelector('.res-title').value.trim() || 'Resource Link', url: url });
+    });
+    const btn = document.getElementById('saveAgdBtn');
+    btn.innerText = 'Saving...';
+    btn.disabled = true;
+    google.script.run
+      .withSuccessHandler(function(data) {
+        APP = data;
+        btn.innerText = 'Save Lesson';
+        btn.disabled = false;
+        closeModal('agendaModal');
+        renderTeacherAgenda();
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, 'Save Lesson');
+      })
+      .saveAgendaItem(getActiveClassId(), {
+        Agenda_ID: activeAgendaId,
+        Topic_Title: document.getElementById('agdTopic').value.trim(),
+        Homework: document.getElementById('agdHomework').value.trim(),
+        Published: document.getElementById('agdPublished').checked,
+        resources: resources
+      });
+  }
+
+  function runCopyToLinkedBlocks() {
+    const btn = document.getElementById('copyLinkedBtn');
+    btn.innerText = 'Copying...';
+    btn.disabled = true;
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.innerText = 'Copied to ' + res.updatedBlocks + '/' + res.totalLinked + ' block(s) ✓';
+        setTimeout(function() { btn.innerText = '📋 Copy to Linked Block(s)'; btn.disabled = false; }, 2000);
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, '📋 Copy to Linked Block(s)');
+      })
+      .copyAgendaToLinkedBlocks(getActiveClassId(), activeAgendaId);
+  }
+
+  function runBulkPublish(state) {
+    const ids = Array.from(document.querySelectorAll('.agd-chk:checked')).map(c => c.value);
+    if (ids.length === 0) { alert('Select at least one lesson first.'); return; }
+    google.script.run.withSuccessHandler(data => { APP = data; renderTeacherAgenda(); }).bulkPublishAgenda(getActiveClassId(), ids, state);
+  }
+
+  /* --- CALENDAR CLASH CHECK & POST --- */
+  function openPostCalModal() {
+    const asm = getSelectedAssessment();
+    if (!asm) return;
+    document.getElementById('calEvTitle').value = asm.Level + ': ' + APP.activeClass.Class_Name + ' - ' + asm.Title;
+    document.getElementById('calEvDate').value = asm.Date || new Date().toISOString().split('T')[0];
+    document.getElementById('clashResultsBox').innerHTML = '';
+    document.getElementById('calAddToAgenda').checked = !!(APP.agenda && APP.agenda.length > 0);
+    document.getElementById('postCalModal').classList.add('open');
+  }
+
+  function runClashCheck() {
+    const dateStr = document.getElementById('calEvDate').value;
+    if (!dateStr) return;
+    const btn = document.getElementById('runClashBtn');
+    btn.innerText = 'Scanning...';
+    btn.disabled = true;
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.innerText = '🔍 Check Student Clashes on This Date';
+        btn.disabled = false;
+        let html = '';
+
+        if (res.redClashes.length) {
+          const items = res.redClashes.map(function(s) {
+            return '<li><strong>' + s.name + '</strong>: ' + s.events.join(', ') + '</li>';
+          }).join('');
+          html += '<div class="clash-box clash-red"><strong>🔴 Hard Clash (' + res.redClashes.length + ' student(s) have 2+ assessments):</strong><ul style="margin:6px 0 0 18px; padding:0;">' + items + '</ul></div>';
+        }
+        if (res.blueHeadsUp.length) {
+          const items = res.blueHeadsUp.map(function(s) {
+            return '<li><strong>' + s.name + '</strong>: ' + s.events.join(', ') + '</li>';
+          }).join('');
+          html += '<div class="clash-box clash-blue"><strong>🔵 Heads-Up (' + res.blueHeadsUp.length + ' student(s) have 1 assessment):</strong><ul style="margin:6px 0 0 18px; padding:0;">' + items + '</ul></div>';
+        }
+        if (!res.redClashes.length && !res.blueHeadsUp.length) {
+          html = '<div class="clash-box clash-green"><strong>✅ All Clear!</strong> None of your students have assessments on ' + dateStr + '.</div>';
+        }
+
+        const evText = res.debugEvents.length ? res.debugEvents.join(' | ') : 'None';
+        html += '<div class="hint" style="margin-top:8px; padding:8px; background:#f8fafc; border-radius:6px; border:1px solid var(--border);"><strong>Checked Calendar:</strong> ' + res.calendarName + ' • <strong>Events (' + res.totalEventsOnDay + '):</strong> ' + evText + '</div>';
+        document.getElementById('clashResultsBox').innerHTML = html;
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, '🔍 Check Student Clashes on This Date');
+      })
+      .checkAssessmentClashes(getActiveClassId(), dateStr);
+  }
+
+  function submitPostToCalendar() {
+    const dateStr = document.getElementById('calEvDate').value;
+    const title = document.getElementById('calEvTitle').value.trim();
+    const addToAgenda = document.getElementById('calAddToAgenda').checked;
+    if (!dateStr || !title) { alert('Enter an event title and date.'); return; }
+
+    const btn = document.getElementById('confirmPostCalBtn');
+    btn.innerText = 'Posting...';
+    btn.disabled = true;
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        const baseMsg = 'Posted (' + res.invitedCount + ' invited)';
+        if (addToAgenda) {
+          btn.innerText = 'Updating Agenda...';
+          google.script.run
+            .withSuccessHandler(function(agdRes) {
+              if (agdRes && agdRes.updated && agdRes.appData) {
+                APP = agdRes.appData;
+                btn.innerText = baseMsg + ' + Agenda ✓';
+              } else {
+                btn.innerText = baseMsg + ' (Date not in Agenda)';
+              }
+              setTimeout(function() {
+                btn.innerText = 'Post & Invite Class';
+                btn.disabled = false;
+                closeModal('postCalModal');
+              }, 1800);
+            })
+            .withFailureHandler(function(err) {
+              alert('Posted to Calendar, but Agenda update failed: ' + err.message);
+              btn.innerText = 'Post & Invite Class';
+              btn.disabled = false;
+              closeModal('postCalModal');
+            })
+            .addAssessmentToAgendaIfExists(getActiveClassId(), dateStr, title);
+        } else {
+          btn.innerText = baseMsg + ' ✓';
+          setTimeout(function() {
+            btn.innerText = 'Post & Invite Class';
+            btn.disabled = false;
+            closeModal('postCalModal');
+          }, 1500);
+        }
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, 'Post & Invite Class');
+      })
+      .postAssessmentToCalendar(getActiveClassId(), dateStr, title, 'Posted via USM (' + APP.activeClass.Class_Name + ')');
+  }
+
+  /* --- MARK ENTRY, NEW/EDIT ASSESSMENT & EMAIL --- */
+  function handleAppError(err, btn, defaultText) {
+    if (btn) {
+      btn.innerText = defaultText || 'Save';
+      btn.disabled = false;
+    }
+    const msg = (err && err.message) ? err.message : String(err || 'An unexpected error occurred.');
+    alert('⚠️ Error: ' + msg);
+  }
+
+  function openMarkModal(studentId) {
+    activeModalStudentId = studentId;
+    const stu = APP.students.find(function(s) { return s.Student_ID === studentId; });
+    const asm = getSelectedAssessment();
+    if (!stu || !asm) return;
+    const qs = APP.questions.filter(function(q) { return q.Assessment_ID === asm.Assessment_ID; });
+    document.getElementById('modalStudentName').innerText = stu.Full_Name;
+    document.getElementById('modalAsmName').innerText = asm.Title + ' (' + asm.Level + ')';
+    document.getElementById('modalQuestionsList').innerHTML = qs.map(function(q, idx) {
+      const sc = APP.scores.find(function(s) { return s.Assessment_ID === asm.Assessment_ID && s.Student_ID === studentId && s.Question_ID === q.Question_ID; });
+      const val = sc && sc.Marks_Awarded !== '' ? sc.Marks_Awarded : '';
+      return '<div class="q-entry-row"><div><strong>Q' + q.Q_Label + '</strong><span class="q-meta">' +
+        (q.Topic_Code || '') + (q.AO_Code ? ' • ' + q.AO_Code : '') + (q.Understandings ? ' • ' + q.Understandings : '') +
+        '</span></div>' +
+        '<input type="number" step="0.5" min="0" max="' + q.Max_Marks + '" class="modal-q-input" data-qid="' + q.Question_ID + '" data-label="Q' + q.Q_Label + '" data-max="' + q.Max_Marks + '" value="' + val + '" placeholder="0" oninput="updateModalTotal()" onkeydown="handleMarkKey(event,' + idx + ')">' +
+        '<span class="hint">/ ' + q.Max_Marks + '</span></div>';
+    }).join('');
+    document.getElementById('markModal').classList.add('open');
+    updateModalTotal();
+    const first = document.querySelector('.modal-q-input');
+    if (first) { first.focus(); first.select(); }
+  }
+
+  function handleMarkKey(e, idx) {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      const inputs = document.querySelectorAll('.modal-q-input');
+      if (idx + 1 < inputs.length) { inputs[idx + 1].focus(); inputs[idx + 1].select(); }
+      else document.getElementById('saveMarksBtn').focus();
+    }
+  }
+
+  function validateMarkInputs() {
+    const errors = [];
+    document.querySelectorAll('.modal-q-input').forEach(function(input) {
+      const raw = input.value.trim();
+      const max = Number(input.dataset.max);
+      const label = input.dataset.label || 'Question';
+      let invalid = false;
+
+      if (raw !== '') {
+        const num = Number(raw);
+        if (isNaN(num)) {
+          invalid = true;
+          errors.push(label + ': enter a valid number');
+        } else if (num < 0) {
+          invalid = true;
+          errors.push(label + ': cannot be negative (' + num + ')');
+        } else if (num > max) {
+          invalid = true;
+          errors.push(label + ': ' + num + ' exceeds max marks (' + max + ')');
+        }
+      }
+
+      input.style.borderColor = invalid ? 'var(--red)' : '';
+      input.style.background = invalid ? 'var(--red-soft)' : '';
+      input.style.color = invalid ? 'var(--red)' : '';
+    });
+    return errors;
+  }
+
+  function updateModalTotal() {
+    let e = 0, m = 0;
+    document.querySelectorAll('.modal-q-input').forEach(function(i) {
+      m += Number(i.dataset.max);
+      if (i.value !== '' && !isNaN(Number(i.value))) e += Number(i.value);
+    });
+    document.getElementById('modalTotalPreview').innerText = 'Total: ' + e + ' / ' + m + ' (' + (m > 0 ? ((e / m) * 100).toFixed(1) : 0) + '%)';
+
+    const errors = validateMarkInputs();
+    const errBox = document.getElementById('markErrorBox');
+    const saveBtn = document.getElementById('saveMarksBtn');
+    if (errors.length > 0) {
+      errBox.style.display = 'block';
+      errBox.innerHTML = '<strong>⚠️ Check marks before saving:</strong><ul style="margin:4px 0 0 18px; padding:0;">' +
+        errors.map(function(msg) { return '<li>' + msg + '</li>'; }).join('') + '</ul>';
+      saveBtn.disabled = true;
+    } else {
+      errBox.style.display = 'none';
+      errBox.innerHTML = '';
+      saveBtn.disabled = false;
+    }
+  }
+
+  function saveModalMarks() {
+    const errors = validateMarkInputs();
+    if (errors.length > 0) {
+      alert('Please fix the flagged marks first:\n- ' + errors.join('\n- '));
+      return;
+    }
+    const updates = Array.from(document.querySelectorAll('.modal-q-input')).map(function(i) {
+      return { questionId: i.dataset.qid, marks: i.value, status: 'Graded', comment: '' };
+    });
+    const btn = document.getElementById('saveMarksBtn');
+    btn.innerText = 'Saving...';
+    btn.disabled = true;
+    google.script.run
+      .withSuccessHandler(function(data) {
+        APP = data;
+        btn.innerText = 'Save Marks';
+        btn.disabled = false;
+        closeModal('markModal');
+        renderMarkbook();
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, 'Save Marks');
+      })
+      .saveStudentScores(getActiveClassId(), getSelectedAssessment().Assessment_ID, activeModalStudentId, updates);
+  }
+
+  function getTaxonomyOptions(type) {
+    return APP.taxonomy.filter(function(t) { return t.Type === type; }).map(function(t) {
+      const showLabel = t.Label && String(t.Label) !== String(t.Code);
+      return '<option value="' + t.Code + '">' + t.Code + (showLabel ? ' - ' + t.Label : '') + '</option>';
+    }).join('');
+  }
+
+  function openNewAsmModal() {
+    editingAssessmentId = null;
+    editingSingleQuestionId = '';
+    document.getElementById('asmModalTitle').innerText = 'Create New Assessment';
+    document.getElementById('createAsmBtn').innerText = 'Create Assessment';
+    document.getElementById('deleteAsmBtn').style.display = 'none';
+    document.getElementById('asmModalHint').style.display = 'inline';
+
+    document.getElementById('newAsmTitle').value = '';
+    document.getElementById('newAsmDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('newAsmLevel').value = 'L4';
+    document.getElementById('newAsmMode').value = 'Question_By_Question';
+    document.getElementById('newAsmBlankUrl').value = '';
+    document.getElementById('newAsmMsUrl').value = '';
+    document.getElementById('newAsmRelease').value = 'Graded_Only';
+    document.getElementById('singleTopicSelect').innerHTML = '<option value="">-- None --</option>' + getTaxonomyOptions('Topic');
+    document.getElementById('qBuilderList').innerHTML = '';
+    addQBuilderRow('1a', 2);
+    addQBuilderRow('1b', 3);
+    toggleNewAsmMode();
+    document.getElementById('newAsmModal').classList.add('open');
+    document.getElementById('aiParseBtn').style.display = APP.hasApiKey ? 'inline-block' : 'none';
+  }
+
+  function openEditAsmModal() {
+    const asm = getSelectedAssessment();
+    if (!asm) return;
+    editingAssessmentId = asm.Assessment_ID;
+    document.getElementById('asmModalTitle').innerText = 'Edit Assessment';
+    document.getElementById('createAsmBtn').innerText = 'Save Changes';
+    document.getElementById('deleteAsmBtn').style.display = 'inline-block';
+    document.getElementById('asmModalHint').style.display = 'none';
+
+    document.getElementById('newAsmTitle').value = asm.Title || '';
+    document.getElementById('newAsmDate').value = String(asm.Date || '').slice(0, 10);
+    document.getElementById('newAsmLevel').value = asm.Level || 'L4';
+    document.getElementById('newAsmMode').value = asm.Entry_Mode || 'Question_By_Question';
+    document.getElementById('newAsmBlankUrl').value = asm.Blank_Test_URL || '';
+    document.getElementById('newAsmMsUrl').value = asm.Mark_Scheme_URL || '';
+    document.getElementById('newAsmRelease').value = asm.Release_Status || 'Graded_Only';
+    document.getElementById('singleTopicSelect').innerHTML = '<option value="">-- None --</option>' + getTaxonomyOptions('Topic');
+
+    const qs = APP.questions.filter(function(q) { return q.Assessment_ID === asm.Assessment_ID; });
+    editingSingleQuestionId = (asm.Entry_Mode === 'Single_Score' && qs[0]) ? qs[0].Question_ID : '';
+
+    if (asm.Entry_Mode === 'Single_Score') {
+      document.getElementById('singleMaxMarks').value = qs[0] ? Number(qs[0].Max_Marks) : 10;
+      document.getElementById('singleTopicSelect').value = qs[0] ? (qs[0].Topic_Code || '') : '';
+      document.getElementById('qBuilderList').innerHTML = '';
+      addQBuilderRow('1', qs[0] ? Number(qs[0].Max_Marks) : 10);
+    } else {
+      const list = document.getElementById('qBuilderList');
+      list.innerHTML = '';
+      if (qs.length === 0) addQBuilderRow('1', 2);
+      else qs.forEach(function(q) {
+        addQBuilderRow(q.Q_Label, q.Max_Marks, q);
+      });
+    }
+
+    toggleNewAsmMode();
+    document.getElementById('newAsmModal').classList.add('open');
+    document.getElementById('aiParseBtn').style.display = APP.hasApiKey ? 'inline-block' : 'none';
+  }
+
+  function handleLevelChange() {
+    if (!editingAssessmentId) {
+      document.getElementById('newAsmMode').value = document.getElementById('newAsmLevel').value === 'L2' ? 'Single_Score' : 'Question_By_Question';
+      toggleNewAsmMode();
+    }
+  }
+
+  function toggleNewAsmMode() {
+    const m = document.getElementById('newAsmMode').value;
+    document.getElementById('singleScoreBox').style.display = m === 'Single_Score' ? 'block' : 'none';
+    document.getElementById('qBuilderBox').style.display = m === 'Question_By_Question' ? 'block' : 'none';
+  }
+
+  function addQBuilderRow(l, m, qObj) {
+    const list = document.getElementById('qBuilderList');
+    const div = document.createElement('div');
+    div.className = 'q-builder-row';
+    div.dataset.qid = (qObj && qObj.Question_ID) ? qObj.Question_ID : '';
+    const safeLabel = String(l || (list.children.length + 1)).replace(/"/g, '&quot;');
+    const safeUnder = String((qObj && qObj.Understandings) || '').replace(/"/g, '&quot;');
+    div.innerHTML = '<input type="text" class="qb-label" value="' + safeLabel + '">' +
+      '<input type="number" step="0.5" class="qb-max" value="' + (m || 2) + '" min="0.5">' +
+      '<select class="qb-topic">' + getTaxonomyOptions('Topic') + '</select>' +
+      '<select class="qb-ao">' + getTaxonomyOptions('AO') + '</select>' +
+      '<select class="qb-paper">' + getTaxonomyOptions('Paper') + '</select>' +
+      '<input type="text" class="qb-under" value="' + safeUnder + '" placeholder="Understandings">' +
+      '<button class="btn-ghost" onclick="this.parentElement.remove()" style="padding:4px 8px; color:var(--red);" title="Remove question">✕</button>';
+    list.appendChild(div);
+    if (qObj) {
+      if (qObj.Topic_Code) div.querySelector('.qb-topic').value = qObj.Topic_Code;
+      if (qObj.AO_Code) div.querySelector('.qb-ao').value = qObj.AO_Code;
+      if (qObj.Paper_Code) div.querySelector('.qb-paper').value = qObj.Paper_Code;
+    }
+  }
+
+  function runAiPdfParse() {
+    const url = document.getElementById('newAsmBlankUrl').value.trim();
+    if (!url) {
+      alert('Paste a Google Drive link into the "Blank Test Drive URL" box below first, then click Auto-Extract.');
+      return;
+    }
+    const btn = document.getElementById('aiParseBtn');
+    btn.innerText = '✨ Reading PDF...';
+    btn.disabled = true;
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.innerText = '✨ Auto-Extract from PDF';
+        btn.disabled = false;
+        if (!res.questions || !res.questions.length) {
+          alert('No questions were detected in that PDF.');
+          return;
+        }
+        const list = document.getElementById('qBuilderList');
+        list.innerHTML = '';
+        res.questions.forEach(function(q) {
+          addQBuilderRow(q.label, q.maxMarks);
+          const row = list.lastElementChild;
+          if (q.topic) row.querySelector('.qb-topic').value = q.topic;
+          if (q.ao) row.querySelector('.qb-ao').value = q.ao;
+          if (q.paper) row.querySelector('.qb-paper').value = q.paper;
+          if (q.understandings) row.querySelector('.qb-under').value = q.understandings;
+        });
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, '✨ Auto-Extract from PDF');
+      })
+      .parseBlankTestPdf(getActiveClassId(), url);
+  }
+
+  function submitNewAssessment() {
+    const title = document.getElementById('newAsmTitle').value.trim();
+    if (!title) { alert('Enter a title.'); return; }
+    const mode = document.getElementById('newAsmMode').value;
+    let questions = [];
+    if (mode === 'Single_Score') {
+      questions.push({
+        questionId: editingSingleQuestionId,
+        label: 'Total',
+        maxMarks: Number(document.getElementById('singleMaxMarks').value) || 10,
+        topic: document.getElementById('singleTopicSelect').value,
+        ao: '',
+        paper: '',
+        understandings: ''
+      });
+    } else {
+      document.querySelectorAll('#qBuilderList .q-builder-row').forEach(function(r) {
+        const label = r.querySelector('.qb-label').value.trim();
+        if (label) {
+          questions.push({
+            questionId: r.dataset.qid || '',
+            label: label,
+            maxMarks: Number(r.querySelector('.qb-max').value) || 1,
+            topic: r.querySelector('.qb-topic').value,
+            ao: r.querySelector('.qb-ao').value,
+            paper: r.querySelector('.qb-paper').value,
+            understandings: r.querySelector('.qb-under').value.trim()
+          });
+        }
+      });
+    }
+    if (!questions.length) { alert('Add at least one question.'); return; }
+
+    const payload = {
+      title: title,
+      date: document.getElementById('newAsmDate').value,
+      level: document.getElementById('newAsmLevel').value,
+      entryMode: mode,
+      blankUrl: document.getElementById('newAsmBlankUrl').value.trim(),
+      markSchemeUrl: document.getElementById('newAsmMsUrl').value.trim(),
+      releaseStatus: document.getElementById('newAsmRelease').value,
+      questions: questions
+    };
+
+    const btn = document.getElementById('createAsmBtn');
+    const defaultLabel = editingAssessmentId ? 'Save Changes' : 'Create Assessment';
+    btn.innerText = editingAssessmentId ? 'Saving...' : 'Creating...';
+    btn.disabled = true;
+
+    if (editingAssessmentId) {
+      const targetAsmId = editingAssessmentId;
+      google.script.run
+        .withSuccessHandler(function(data) {
+          btn.innerText = 'Save Changes';
+          btn.disabled = false;
+          closeModal('newAsmModal');
+          initApp(data, targetAsmId);
+        })
+        .withFailureHandler(function(err) {
+          handleAppError(err, btn, defaultLabel);
+        })
+        .updateAssessment(getActiveClassId(), targetAsmId, payload);
+    } else {
+      google.script.run
+        .withSuccessHandler(function(data) {
+          btn.innerText = 'Create Assessment';
+          btn.disabled = false;
+          closeModal('newAsmModal');
+          initApp(data, data.newAssessmentId);
+        })
+        .withFailureHandler(function(err) {
+          handleAppError(err, btn, defaultLabel);
+        })
+        .createAssessment(getActiveClassId(), payload);
+    }
+  }
+
+  function confirmDeleteAssessment() {
+    if (!editingAssessmentId) return;
+    const asm = getSelectedAssessment();
+    if (!confirm('Delete "' + (asm ? asm.Title : 'this assessment') + '" and all student marks recorded for it? This cannot be undone.')) return;
+    const btn = document.getElementById('deleteAsmBtn');
+    btn.innerText = 'Deleting...';
+    btn.disabled = true;
+    google.script.run
+      .withSuccessHandler(function(data) {
+        btn.innerText = '🗑️ Delete Assessment';
+        btn.disabled = false;
+        closeModal('newAsmModal');
+        initApp(data);
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, '🗑️ Delete Assessment');
+      })
+      .deleteAssessment(getActiveClassId(), editingAssessmentId);
+  }
+
+  function setupAiEmailControls(isLow) {
+    const box = document.getElementById('aiEmailControls');
+    if (box) box.style.display = APP.hasApiKey ? 'block' : 'none';
+    document.getElementById('aiEmailNotes').value = '';
+    if (isLow) {
+      document.getElementById('aiEmailTone').value = 'Constructive & Concerned';
+      document.getElementById('aiEmailImpact').value = 'Noticeable Dip';
+      document.getElementById('aiEmailAim').value = 'Invite to Office Hours / Extra Help';
+    } else {
+      document.getElementById('aiEmailTone').value = 'Celebratory & Warm';
+      document.getElementById('aiEmailImpact').value = 'Exceeding Expectations';
+      document.getElementById('aiEmailAim').value = 'Celebrate Achievement';
+    }
+  }
+
+  function openEmailModal(studentId) {
+    const stu = APP.students.find(function(s) { return s.Student_ID === studentId; });
+    const asm = getSelectedAssessment();
+    const qs = APP.questions.filter(function(q) { return q.Assessment_ID === asm.Assessment_ID; });
+    const bounds = getBoundariesForAsm(asm);
+    let earned = 0, max = 0;
+    const topicStats = {};
+    qs.forEach(function(q) {
+      const sc = APP.scores.find(function(s) { return s.Assessment_ID === asm.Assessment_ID && s.Student_ID === studentId && s.Question_ID === q.Question_ID; });
+      const val = sc && sc.Marks_Awarded !== '' ? Number(sc.Marks_Awarded) : 0;
+      earned += val;
+      max += Number(q.Max_Marks);
+      if (q.Topic_Code) {
+        if (!topicStats[q.Topic_Code]) topicStats[q.Topic_Code] = { e: 0, m: 0 };
+        topicStats[q.Topic_Code].e += val;
+        topicStats[q.Topic_Code].m += Number(q.Max_Marks);
+      }
+    });
+    const pct = max > 0 ? (earned / max) * 100 : 0;
+    const gradeKey = calcGradeFromBoundaries(pct, bounds);
+    const strong = [], weak = [];
+    Object.keys(topicStats).forEach(function(code) {
+      const tPct = (topicStats[code].e / topicStats[code].m) * 100;
+      const tObj = APP.taxonomy.find(function(t) { return t.Type === 'Topic' && t.Code === code; });
+      const name = tObj ? code + ' (' + tObj.Label + ')' : code;
+      if (tPct >= 75) strong.push(name);
+      else if (tPct < 60) weak.push(name);
+    });
+
+    activeEmailContext = {
+      Mode: 'Single_Test',
+      Course_Name: APP.activeCourse.Course_Name || 'Class',
+      Assessment_Title: asm.Title,
+      Student_Name: stu.Full_Name,
+      Primary_Grade: gradeKey,
+      Target_Grade: stu.Target_Grade || 'N/A',
+      Percent: pct.toFixed(1),
+      Strong_Topics: strong.length ? strong.join(', ') : 'general concepts',
+      Weak_Topics: weak.length ? weak.join(', ') : 'reviewing missed questions'
+    };
+
+    document.getElementById('emailModalSub').innerText = stu.Full_Name + ' • ' + asm.Title + ' (Grade ' + gradeKey + ', ' + pct.toFixed(1) + '%)';
+    document.getElementById('emailTo').value = stu.Parent_Emails || '';
+    document.getElementById('emailCc').value = stu.Student_Email || '';
+    const sel = document.getElementById('emailTemplateSelect');
+    sel.innerHTML = APP.emailTemplates.map(function(t) { return '<option value="' + t.Template_ID + '">' + t.Tone_Label + ' (' + t.Context + ')</option>'; }).join('');
+
+    const isLow = asm.Level === 'L4' ? (Number(gradeKey) <= Number(APP.activeCourse.Global_Alert_Threshold || 4)) : (Number(gradeKey) <= 1.5);
+    const match = APP.emailTemplates.find(function(t) { return t.Tone_Label === (isLow ? 'Concern' : 'Praise'); });
+    if (match) sel.value = match.Template_ID;
+
+    setupAiEmailControls(isLow);
+    applyEmailTemplate();
+    document.getElementById('emailModal').classList.add('open');
+  }
+
+  function openOverallEmailModal(studentId) {
+    const stu = APP.students.find(function(s) { return s.Student_ID === studentId; });
+    if (!stu) return;
+
+    const topicStats = {}, aoStats = {};
+    let l4Sum = 0, l4Cnt = 0, doneCnt = 0;
+
+    APP.assessments.forEach(function(asm) {
+      const qs = APP.questions.filter(function(q) { return q.Assessment_ID === asm.Assessment_ID; });
+      const maxT = qs.reduce(function(s, q) { return s + Number(q.Max_Marks); }, 0);
+      let earned = 0, hasAny = false;
+      qs.forEach(function(q) {
+        const sc = APP.scores.find(function(s) { return s.Assessment_ID === asm.Assessment_ID && s.Student_ID === stu.Student_ID && s.Question_ID === q.Question_ID; });
+        if (sc && sc.Marks_Awarded !== '') {
+          const v = Number(sc.Marks_Awarded);
+          earned += v;
+          hasAny = true;
+          if (q.Topic_Code) {
+            if (!topicStats[q.Topic_Code]) topicStats[q.Topic_Code] = { e: 0, m: 0 };
+            topicStats[q.Topic_Code].e += v;
+            topicStats[q.Topic_Code].m += Number(q.Max_Marks);
+          }
+          if (q.AO_Code) {
+            if (!aoStats[q.AO_Code]) aoStats[q.AO_Code] = { e: 0, m: 0 };
+            aoStats[q.AO_Code].e += v;
+            aoStats[q.AO_Code].m += Number(q.Max_Marks);
+          }
+        }
+      });
+      if (hasAny && maxT > 0) {
+        doneCnt++;
+        if (asm.Level === 'L4') {
+          l4Sum += (earned / maxT) * 100;
+          l4Cnt++;
+        }
+      }
+    });
+
+    let liveIb = 'N/A';
+    let avgPct = 0;
+    if (l4Cnt > 0) {
+      avgPct = l4Sum / l4Cnt;
+      const defB = {};
+      APP.gradeScales.forEach(function(g) { defB[String(g.Primary_Grade)] = Number(g.Default_Min_Percent); });
+      liveIb = calcGradeFromBoundaries(avgPct, defB);
+    }
+
+    const strong = [], weak = [];
+    Object.keys(topicStats).forEach(function(code) {
+      const tPct = (topicStats[code].e / topicStats[code].m) * 100;
+      const tObj = APP.taxonomy.find(function(t) { return t.Type === 'Topic' && t.Code === code; });
+      const name = tObj ? code + ' (' + tObj.Label + ')' : code;
+      if (tPct >= 75) strong.push(name);
+      else if (tPct < 60) weak.push(name);
+    });
+
+    const aoSummary = Object.keys(aoStats).map(function(code) {
+      return code + ': ' + Math.round((aoStats[code].e / aoStats[code].m) * 100) + '%';
+    }).join(', ') || 'No AO data yet';
+
+    const secondaryGrade = (stu.Manual_Secondary_Override !== '' && stu.Manual_Secondary_Override !== undefined) ? String(stu.Manual_Secondary_Override) : 'Pending';
+    const courseName = APP.activeCourse.Course_Name || 'Class';
+
+    activeEmailContext = {
+      Mode: 'Overall_Progress',
+      Course_Name: courseName,
+      Assessment_Title: 'Overall Course Progress',
+      Student_Name: stu.Full_Name,
+      Primary_Grade: liveIb,
+      Secondary_Grade: secondaryGrade,
+      Target_Grade: stu.Target_Grade || 'N/A',
+      Completed_Count: doneCnt,
+      Percent: avgPct ? avgPct.toFixed(1) : '0',
+      Strong_Topics: strong.length ? strong.join(', ') : 'consistent classwork',
+      Weak_Topics: weak.length ? weak.join(', ') : 'keeping up steady revision',
+      AO_Summary: aoSummary
+    };
+
+    document.getElementById('emailModalSub').innerText = stu.Full_Name + ' • Overall Progress (Live Grade: ' + liveIb + ' • ' + doneCnt + ' assessment(s))';
+    document.getElementById('emailTo').value = stu.Parent_Emails || '';
+    document.getElementById('emailCc').value = stu.Student_Email || '';
+
+    const sel = document.getElementById('emailTemplateSelect');
+    sel.innerHTML = APP.emailTemplates.map(function(t) { return '<option value="' + t.Template_ID + '">' + t.Tone_Label + ' (' + t.Context + ')</option>'; }).join('');
+
+    const isLow = liveIb !== 'N/A' && Number(liveIb) <= Number(APP.activeCourse.Global_Alert_Threshold || 4);
+    setupAiEmailControls(isLow);
+
+    document.getElementById('emailSubject').value = courseName + ' — Overall Progress Update for ' + stu.Full_Name;
+    document.getElementById('emailBody').value =
+      'Dear Parents and ' + stu.Full_Name + ',\n\n' +
+      'I wanted to share a quick update on ' + stu.Full_Name + '\'s overall progress in ' + courseName + ' across ' + doneCnt + ' graded assessment(s). ' +
+      'Currently, their live grade is ' + liveIb + (stu.Target_Grade ? ' (Target: ' + stu.Target_Grade + ')' : '') + '.\n\n' +
+      'Strengths so far include ' + activeEmailContext.Strong_Topics + '. ' +
+      'Moving forward, focusing extra review on ' + activeEmailContext.Weak_Topics + ' will help build even stronger momentum.\n\n' +
+      'Please feel free to reach out if you have any questions.\n\nBest regards,';
+
+    document.getElementById('emailModal').classList.add('open');
+  }
+
+  function runAiEmailDraft() {
+    if (!activeEmailContext) return;
+    const btn = document.getElementById('aiDraftBtn');
+    btn.innerText = '✨ Drafting...';
+    btn.disabled = true;
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.innerText = '✨ Generate AI Draft';
+        btn.disabled = false;
+        if (res.subject) document.getElementById('emailSubject').value = res.subject;
+        if (res.body) document.getElementById('emailBody').value = res.body;
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, '✨ Generate AI Draft');
+      })
+      .generateAiEmailDraft({
+        context: activeEmailContext,
+        tone: document.getElementById('aiEmailTone').value,
+        impact: document.getElementById('aiEmailImpact').value,
+        aim: document.getElementById('aiEmailAim').value,
+        notes: document.getElementById('aiEmailNotes').value.trim()
+      });
+  }
+
+  function applyEmailTemplate() {
+    const tpl = APP.emailTemplates.find(t => t.Template_ID === document.getElementById('emailTemplateSelect').value);
+    if (!tpl || !activeEmailContext) return;
+    const fill = txt => Object.keys(activeEmailContext).reduce((a, k) => a.split(`{{${k}}}`).join(activeEmailContext[k]), String(txt || ''));
+    document.getElementById('emailSubject').value = fill(tpl.Subject_Template); document.getElementById('emailBody').value = fill(tpl.Body_Template);
+  }
+
+  function submitGmailDraft() {
+    const to = document.getElementById('emailTo').value.trim(); if (!to) { alert('Enter a recipient email.'); return; }
+    const btn = document.getElementById('sendDraftBtn'); btn.innerText = 'Creating Draft...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(() => {
+      btn.innerText = 'Saved ✓'; setTimeout(() => { btn.innerText = 'Save to Gmail Drafts'; btn.disabled = false; closeModal('emailModal'); }, 1200);
+    }).withFailureHandler(err => { handleAppError(err, btn, 'Save to Gmail Drafts'); })
+      .createGmailDraft(to, document.getElementById('emailCc').value.trim(), document.getElementById('emailSubject').value, document.getElementById('emailBody').value);
+  }
+
+  /* --- STUDENT DASHBOARD --- */
+  function saveNidoBestFit(studentId, val) {
+    google.script.run.withSuccessHandler(data => { APP = data; renderStudentView(studentId); }).saveStudentNidoOverride(getActiveClassId(), studentId, val);
+  }
+
+  function renderStudentView(studentId) {
+    const container = document.getElementById('studentView'), stu = APP.students.find(s => s.Student_ID === studentId);
+    if (!stu) { container.innerHTML = '<div class="card card-body">Student profile not found in this class.</div>'; return; }
+    if (selectedStudentAsmId) { renderStudentAssessmentDetail(stu, selectedStudentAsmId); return; }
+
+    const topHeader = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+      <div><h1 style="margin:0; font-size:22px;">${stu.Full_Name}</h1><span class="hint">${APP.activeClass ? APP.activeClass.Class_Name : ''} • ${stu.Course_Level||'HL'} • Private Student Portal</span></div>
+      <div style="display:flex; gap:8px;">
+        <button class="${studentTab==='PROGRESS'?'btn-primary':'btn-ghost'}" onclick="studentTab='PROGRESS'; renderStudentView('${stu.Student_ID}');">📊 My Progress</button>
+        <button class="${studentTab==='AGENDA'?'btn-primary':'btn-ghost'}" onclick="studentTab='AGENDA'; renderStudentView('${stu.Student_ID}');">📅 Daily Agenda</button>
+        ${APP.isTeacher ? '<button class="btn-primary" onclick="openOverallEmailModal(\'' + stu.Student_ID + '\')" title="Draft an overall progress email for this student">✉️ Progress Email</button><button class="btn-ghost" onclick="switchTeacherTab(\'MAIN\');">← Back to Markbook</button>' : ''}
+      </div></div>`;
+
+    if (studentTab === 'AGENDA') {
+      const pub = APP.agenda.filter(a => a.Published === true || String(a.Published).toUpperCase() === 'TRUE');
+      const rows = pub.length ? pub.map(a => `<tr><td class="left" style="white-space:nowrap;"><strong>${a.Date}</strong><span class="q-meta">${a.Day_Label}</span></td><td class="left"><strong>${a.Topic_Title||'—'}</strong></td><td class="left">${renderResourceLinksHtml(a.Resources_JSON)}</td><td class="left">${a.Homework||'<span class="hint">—</span>'}</td></tr>`).join('')
+        : '<tr><td colspan="4" class="hint" style="padding:24px;">No agenda items published yet.</td></tr>';
+      container.innerHTML = `${topHeader}<div class="card"><div class="card-header"><h2>Published Daily Agenda</h2></div><div class="table-wrap"><table><thead><tr><th class="left">Date</th><th class="left">Topic</th><th class="left">Resources</th><th class="left">Homework</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      return;
+    }
+
+    const pName = APP.config.Primary_Scale_Name || 'IB', sName = APP.config.Secondary_Scale_Name || 'Nido';
+    const topicStats = {}, aoStats = {}, nidoEv = { L2: [], L3: [], L4: [] }, asmRows = [];
+    let l4Sum = 0, l4Cnt = 0, doneCnt = 0;
+
+    APP.assessments.forEach(asm => {
+      const qs = APP.questions.filter(q => q.Assessment_ID === asm.Assessment_ID), maxT = qs.reduce((s,q)=>s+Number(q.Max_Marks),0);
+      let earned = 0, hasAny = false;
+      qs.forEach(q => {
+        const sc = APP.scores.find(s => s.Assessment_ID === asm.Assessment_ID && s.Student_ID === stu.Student_ID && s.Question_ID === q.Question_ID);
+        if (sc && sc.Marks_Awarded !== '') {
+          const v = Number(sc.Marks_Awarded); earned += v; hasAny = true;
+          if (q.Topic_Code) { if (!topicStats[q.Topic_Code]) topicStats[q.Topic_Code]={e:0,m:0}; topicStats[q.Topic_Code].e+=v; topicStats[q.Topic_Code].m+=Number(q.Max_Marks); }
+          if (q.AO_Code) { if (!aoStats[q.AO_Code]) aoStats[q.AO_Code]={e:0,m:0}; aoStats[q.AO_Code].e+=v; aoStats[q.AO_Code].m+=Number(q.Max_Marks); }
+        }
+      });
+      if (hasAny && maxT > 0) {
+        doneCnt++; const pct = (earned / maxT) * 100, b = getBoundariesForAsm(asm), gk = calcGradeFromBoundaries(pct, b);
+        if (asm.Level === 'L4') { l4Sum += pct; l4Cnt++; nidoEv.L4.push(mapSecondaryGrade(gk)); }
+        else if (nidoEv[asm.Level]) nidoEv[asm.Level].push(gk);
+        asmRows.push({ asm, earned, maxT, pct, gk, dist: calcDistanceToNext(earned, maxT, gk, b) });
+      }
+    });
+
+    let liveIb = '—', overallDistText = 'No L4 assessments yet';
+    if (l4Cnt > 0) {
+      const avgPct = l4Sum / l4Cnt;
+      const defB = {};
+      APP.gradeScales.forEach(function(g) { defB[String(g.Primary_Grade)] = Number(g.Default_Min_Percent); });
+      liveIb = calcGradeFromBoundaries(avgPct, defB);
+      const keysAsc = Object.keys(defB).sort(function(a, b) { return Number(a) - Number(b); });
+      const idx = keysAsc.findIndex(function(k) { return Number(k) === Number(liveIb); });
+      if (idx === keysAsc.length - 1) {
+        overallDistText = avgPct.toFixed(1) + '% avg (' + l4Cnt + ' L4) • Top Grade';
+      } else if (idx !== -1) {
+        const nextKey = keysAsc[idx + 1];
+        const gap = Math.max(0.1, Number(defB[nextKey]) - avgPct).toFixed(1);
+        overallDistText = avgPct.toFixed(1) + '% avg (' + l4Cnt + ' L4) • +' + gap + '% → ' + pName + ' ' + nextKey;
+      }
+    }
+    const assNido = stu.Manual_Secondary_Override !== '' && stu.Manual_Secondary_Override !== undefined ? stu.Manual_Secondary_Override : '';
+    const evTxt = ['L4','L3','L2'].filter(l=>nidoEv[l].length).map(l=>`${l}: ${nidoEv[l].join(', ')}`).join(' • ') || 'No L2/L3/L4 evidence yet';
+    const nidoOpts = ['','0.5','1.0','1.5','2.0','2.5','3.0','3.5','4.0'].map(v=>`<option value="${v}" ${String(assNido)===v?'selected':''}>${v===''?'Pending':v}</option>`).join('');
+    const nidoCard = APP.isTeacher ? `<div style="margin:6px 0 4px;"><select onchange="saveNidoBestFit('${stu.Student_ID}',this.value)" style="font-size:20px; font-weight:800; padding:4px 8px;">${nidoOpts}</select></div><div class="hint">${evTxt}</div>`
+      : `<div class="kpi-value">${assNido!==''?assNido:'Pending'}</div><div class="hint">Teacher Best-Fit (L2 / L3 / L4)</div>`;
+
+    const buildBars = (obj, type) => Object.keys(obj).length ? Object.keys(obj).map(c => {
+      const pct = Math.round((obj[c].e/obj[c].m)*100), tObj = APP.taxonomy.find(t=>t.Type===type&&t.Code===c);
+      return `<div class="prog-row"><div class="prog-top"><span>${tObj?c+' — '+tObj.Label:c}</span><strong>${pct}%</strong></div><div class="prog-track"><div class="prog-fill" style="width:${pct}%; background:${pct>=75?'var(--green)':(pct<60?'var(--red)':'var(--blue)')};"></div></div></div>`;
+    }).join('') : '<div class="hint">No graded questions yet.</div>';
+
+    const histHtml = asmRows.length ? asmRows.map(r => `<tr class="clickable" onclick="selectedStudentAsmId='${r.asm.Assessment_ID}'; renderStudentView('${stu.Student_ID}');">
+      <td class="left"><strong>${r.asm.Title}</strong><span class="q-meta">${r.asm.Date}</span></td><td><span class="badge" style="background:#0f172a;">${r.asm.Level}</span></td>
+      <td>${r.earned}/${r.maxT}</td><td>${r.pct.toFixed(1)}%</td><td><strong>${r.asm.Level==='L4'?pName+' '+r.gk:sName+' '+r.gk}</strong></td><td style="font-size:12px; color:var(--muted);">${r.dist}</td></tr>`).join('')
+      : '<tr><td colspan="6" class="hint" style="padding:20px;">No graded assessments yet.</td></tr>';
+
+    container.innerHTML = `${topHeader}
+      <div class="kpi-grid">
+        <div class="kpi-card" style="border-top-color:var(--green); cursor:pointer;" onclick="document.getElementById('studentAsmHistory').scrollIntoView({behavior:'smooth'});" title="Live summative grade and % distance to next grade. Click to jump to Assessment History."><div class="kpi-label">Live ${pName} Grade</div><div class="kpi-value">${liveIb}</div><div class="hint">${overallDistText}</div></div>
+        <div class="kpi-card" style="border-top-color:var(--blue);" title="Teacher best-fit grade across L2, L3, and L4 evidence"><div class="kpi-label">${sName} Best-Fit</div>${nidoCard}</div>
+        <div class="kpi-card" style="border-top-color:var(--ink);" title="Student's target grade for this course"><div class="kpi-label">Target Grade</div><div class="kpi-value">${stu.Target_Grade||'—'}</div><div class="hint">Personal ${pName} goal</div></div>
+        <div class="kpi-card" style="border-top-color:#64748b; cursor:pointer;" onclick="document.getElementById('studentAsmHistory').scrollIntoView({behavior:'smooth'});" title="Click to jump to all graded assessments"><div class="kpi-label">Completed</div><div class="kpi-value">${doneCnt}</div><div class="hint">Click to view history ↓</div></div>
+      </div>
+      <div class="two-col">
+        <div class="card" style="margin-bottom:0;" title="Average score percentage across all graded questions by syllabus topic"><div class="card-header"><h2>Performance by Topic</h2></div><div class="card-body">${buildBars(topicStats,'Topic')}</div></div>
+        <div class="card" style="margin-bottom:0;" title="Average score percentage across all graded questions by Assessment Objective"><div class="card-header"><h2>Performance by AO</h2></div><div class="card-body">${buildBars(aoStats,'AO')}</div></div>
+      </div>
+      <div class="card" id="studentAsmHistory"><div class="card-header"><h2>Assessment History</h2><span class="hint">Click any test for breakdown &amp; downloads.</span></div>
+        <div class="table-wrap"><table><thead><tr><th class="left">Assessment</th><th>Level</th><th>Score</th><th>%</th><th>Grade</th><th>To Next</th></tr></thead><tbody>${histHtml}</tbody></table></div></div>`;
+  }
+
+  function renderStudentAssessmentDetail(stu, asmId) {
+    const asm = APP.assessments.find(a => a.Assessment_ID === asmId), qs = APP.questions.filter(q => q.Assessment_ID === asmId), b = getBoundariesForAsm(asm);
+    let e = 0, m = 0, hasAny = false;
+    const rows = qs.map(q => {
+      const sc = APP.scores.find(s => s.Assessment_ID === asmId && s.Student_ID === stu.Student_ID && s.Question_ID === q.Question_ID);
+      const val = sc && sc.Marks_Awarded !== '' ? Number(sc.Marks_Awarded) : ''; m += Number(q.Max_Marks); if (val !== '') { e += val; hasAny = true; }
+      return `<tr><td><strong>Q${q.Q_Label}</strong></td><td>${q.Topic_Code||'—'}</td><td class="left" style="font-size:12px; color:var(--muted);">${q.Understandings||'—'}</td><td>${q.AO_Code||'—'}</td><td>${q.Paper_Code||'—'}</td><td style="${getQuestionCellStyle(val,q.Max_Marks)}">${val===''?'—':val}/${q.Max_Marks}</td><td>${val!==''?Math.round((val/Number(q.Max_Marks))*100)+'%':'—'}</td></tr>`;
+    }).join('');
+    const pct = hasAny && m > 0 ? (e/m)*100 : 0, gk = hasAny ? calcGradeFromBoundaries(pct, b) : '—';
+    const canDl = asm.Release_Status === 'All' || (asm.Release_Status === 'Graded_Only' && hasAny);
+    let dl = ''; if (canDl) { if (asm.Blank_Test_URL) dl += `<a href="${asm.Blank_Test_URL}" target="_blank" class="btn-ghost" style="text-decoration:none;">📄 Blank Test</a>`; if (asm.Mark_Scheme_URL) dl += `<a href="${asm.Mark_Scheme_URL}" target="_blank" class="btn-primary" style="text-decoration:none;">✅ Mark Scheme</a>`; }
+    document.getElementById('studentView').innerHTML = `<div style="margin-bottom:14px;"><button class="btn-ghost" onclick="selectedStudentAsmId=null; renderStudentView('${stu.Student_ID}');">← Back to Dashboard</button></div>
+      <div class="card"><div class="card-header"><div><h2>${asm.Title} (${asm.Level})</h2><span class="hint">${asm.Date} • ${e}/${m} (${pct.toFixed(1)}%) • Grade: <strong>${gk}</strong> • ${hasAny?calcDistanceToNext(e,m,gk,b):'—'}</span></div><div style="display:flex; gap:8px;">${dl}</div></div>
+      <div class="table-wrap"><table><thead><tr><th>Q</th><th>Topic</th><th class="left">Understandings</th><th>AO</th><th>Paper</th><th>Marks</th><th>%</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }
+
+  /* --- SETTINGS, COURSES, CLASSES & ROSTER --- */
+  function populateSettingsForm() {
+    document.getElementById('cfgTeacherEmail').value = APP.config.Teacher_Email || '';
+    document.getElementById('cfgApiKey').value = '';
+    document.getElementById('setAiModel').value = APP.aiModel || 'gemini-3.5-flash-lite';
+    document.getElementById('apiKeyStatus').innerText = APP.hasApiKey ? '✓ An API key is currently saved privately.' : 'No API key saved yet.';
+    document.getElementById('rosterCardTitle').innerText = `Roster for ${APP.activeClass ? APP.activeClass.Class_Name : 'Active Class'}`;
+
+    const sel = document.getElementById('cfgTplSelect');
+    sel.innerHTML = APP.emailTemplates.map(t => `<option value="${t.Template_ID}">${t.Tone_Label} (${t.Context})</option>`).join('');
+    loadTemplateIntoEditor();
+    renderCoursesAndClassesTables();
+    renderRosterManageTable();
+    renderDefaultBoundariesEditor();
+
+    if (cachedCalendars) fillRotCalDropdown(cachedCalendars);
+    else {
+      google.script.run.withSuccessHandler(cals => { cachedCalendars = cals; fillRotCalDropdown(cals); })
+        .withFailureHandler(err => { document.getElementById('cfgRotCal').innerHTML = `<option value="">Error: ${err.message}</option>`; })
+        .getAvailableCalendars();
+    }
+  }
+
+  function fillRotCalDropdown(cals) {
+    const rot = document.getElementById('cfgRotCal');
+    rot.innerHTML = '<option value="">-- Select Rotation Calendar --</option>' + cals.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    if (APP.config.Rotation_Calendar_ID) rot.value = APP.config.Rotation_Calendar_ID;
+  }
+
+  function renderCoursesAndClassesTables() {
+    document.getElementById('coursesManageTable').innerHTML = '<thead><tr><th class="left">Course</th><th>Alert ≤</th><th>Edit</th></tr></thead><tbody>' +
+      APP.courses.map(c => `<tr><td class="left"><strong>${c.Course_Name}</strong></td><td>${c.Global_Alert_Threshold}</td><td><button class="btn-icon" onclick="openCourseModal('${c.Course_ID}')">✏️</button></td></tr>`).join('') + '</tbody>';
+
+    document.getElementById('classesManageTable').innerHTML = '<thead><tr><th class="left">Class / Block</th><th>Block</th><th>Edit</th></tr></thead><tbody>' +
+      APP.classes.map(cl => {
+        const cr = APP.courses.find(c => c.Course_ID === cl.Course_ID);
+        return `<tr><td class="left"><strong>${cl.Class_Name}</strong><span class="q-meta">${cr ? cr.Course_Name : ''}</span></td><td><span class="badge">${cl.Block_Letter||'—'}</span></td><td><button class="btn-icon" onclick="openClassModal('${cl.Class_ID}')">✏️</button></td></tr>`;
+      }).join('') + '</tbody>';
+  }
+
+  function addCourseTaxRow(listId, code, label, codePh, labelPh) {
+    const list = document.getElementById(listId);
+    const div = document.createElement('div');
+    div.className = 'course-tax-row';
+    div.style.cssText = 'display:grid; grid-template-columns:95px 1fr 30px; gap:6px; align-items:center; margin-bottom:6px;';
+    const safeCode = String(code || '').replace(/"/g, '&quot;');
+    const safeLabel = String(label || '').replace(/"/g, '&quot;');
+    div.innerHTML = '<input type="text" class="ct-code" value="' + safeCode + '" placeholder="' + (codePh || 'Code') + '">' +
+      '<input type="text" class="ct-label" value="' + safeLabel + '" placeholder="' + (labelPh || 'Label') + '">' +
+      '<button class="btn-ghost" onclick="this.parentElement.remove()" style="padding:4px 7px; color:var(--red);" title="Remove row">✕</button>';
+    list.appendChild(div);
+  }
+
+  function addCourseTopicRow(code, label) {
+    addCourseTaxRow('courseTopicsList', code, label, 'e.g., A.1', 'Topic Name (e.g., Kinematics)');
+  }
+
+  function openCourseModal(courseId) {
+    activeEditCourseId = courseId;
+    const c = APP.courses.find(function(x) { return x.Course_ID === courseId; });
+    document.getElementById('courseModalTitle').innerText = c ? 'Edit Course' : 'Add New Course';
+    document.getElementById('edCourseName').value = c ? c.Course_Name : '';
+    document.getElementById('edCourseAlert').value = c ? c.Global_Alert_Threshold : 4;
+    document.getElementById('edCourseQAlert').value = c ? c.Question_Alert_Percent : 60;
+    document.getElementById('edCourseSpec').value = c ? (c.Spec_PDF_URL || '') : '';
+
+    const topicList = document.getElementById('courseTopicsList');
+    const aoList = document.getElementById('courseAosList');
+    const paperList = document.getElementById('coursePapersList');
+    const newHint = document.getElementById('courseTopicsNewHint');
+    const aoPaperGrid = document.getElementById('courseAoPaperGrid');
+    const aiBtn = document.getElementById('aiExtractTopicsBtn');
+    topicList.innerHTML = ''; aoList.innerHTML = ''; paperList.innerHTML = '';
+
+    if (!courseId) {
+      newHint.style.display = 'block';
+      aoPaperGrid.style.display = 'none';
+      aiBtn.style.display = 'none';
+    } else {
+      newHint.style.display = 'none';
+      aoPaperGrid.style.display = 'grid';
+      aiBtn.style.display = APP.hasApiKey ? 'inline-block' : 'none';
+      topicList.innerHTML = '<div class="hint" style="padding:6px 0;">Loading course taxonomy...</div>';
+      google.script.run
+        .withSuccessHandler(function(tax) {
+          topicList.innerHTML = ''; aoList.innerHTML = ''; paperList.innerHTML = '';
+          if (!tax.topics || !tax.topics.length) addCourseTopicRow('', '');
+          else tax.topics.forEach(function(t) { addCourseTopicRow(t.code, t.label); });
+
+          if (!tax.aos || !tax.aos.length) addCourseTaxRow('courseAosList', '', '', 'e.g., AO1', 'Description');
+          else tax.aos.forEach(function(a) { addCourseTaxRow('courseAosList', a.code, a.label, 'e.g., AO1', 'Description'); });
+
+          if (!tax.papers || !tax.papers.length) addCourseTaxRow('coursePapersList', '', '', 'e.g., 1A', 'Paper Name');
+          else tax.papers.forEach(function(p) { addCourseTaxRow('coursePapersList', p.code, p.label, 'e.g., 1A', 'Paper Name'); });
+        })
+        .withFailureHandler(function(err) {
+          topicList.innerHTML = '<div class="hint" style="color:var(--red);">Could not load course taxonomy: ' + err.message + '</div>';
+        })
+        .getCourseTaxonomy(courseId);
+    }
+
+    document.getElementById('courseModal').classList.add('open');
+  }
+
+  function runAiExtractTopics() {
+    const specUrl = document.getElementById('edCourseSpec').value.trim();
+    if (!specUrl) {
+      alert('Paste your Course Spec PDF Google Drive URL into the box above first.');
+      return;
+    }
+    const btn = document.getElementById('aiExtractTopicsBtn');
+    btn.innerText = '✨ Reading Spec...';
+    btn.disabled = true;
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.innerText = '✨ Extract from Spec PDF';
+        btn.disabled = false;
+        if (!res.topics || !res.topics.length) {
+          alert('No topics were detected in that PDF.');
+          return;
+        }
+        const list = document.getElementById('courseTopicsList');
+        list.innerHTML = '';
+        res.topics.forEach(function(t) { addCourseTopicRow(t.code, t.label); });
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, '✨ Extract from Spec PDF');
+      })
+      .extractCourseTopicsFromSpec(activeEditCourseId, specUrl);
+  }
+
+  function submitCourseForm() {
+    const name = document.getElementById('edCourseName').value.trim();
+    if (!name) { alert('Enter a course name.'); return; }
+    const btn = document.getElementById('saveCourseBtn');
+    btn.innerText = 'Saving...';
+    btn.disabled = true;
+
+    const coursePayload = {
+      Course_ID: activeEditCourseId,
+      Course_Name: name,
+      Global_Alert_Threshold: document.getElementById('edCourseAlert').value,
+      Question_Alert_Percent: document.getElementById('edCourseQAlert').value,
+      Spec_PDF_URL: document.getElementById('edCourseSpec').value.trim()
+    };
+
+    const readTaxRows = function(listId) {
+      const out = [];
+      document.querySelectorAll('#' + listId + ' .course-tax-row').forEach(function(row) {
+        const code = row.querySelector('.ct-code').value.trim();
+        const label = row.querySelector('.ct-label').value.trim();
+        if (code) out.push({ code: code, label: label || code });
+      });
+      return out;
+    };
+
+    const taxPayload = {
+      topics: readTaxRows('courseTopicsList'),
+      aos: readTaxRows('courseAosList'),
+      papers: readTaxRows('coursePapersList')
+    };
+
+    google.script.run
+      .withSuccessHandler(function(data) {
+        if (activeEditCourseId) {
+          google.script.run
+            .withSuccessHandler(function(updatedData) {
+              btn.innerText = 'Save Course';
+              btn.disabled = false;
+              closeModal('courseModal');
+              initApp(updatedData);
+            })
+            .withFailureHandler(function(err) {
+              handleAppError(err, btn, 'Save Course');
+            })
+            .saveCourseTaxonomy(getActiveClassId(), activeEditCourseId, taxPayload);
+        } else {
+          btn.innerText = 'Save Course';
+          btn.disabled = false;
+          closeModal('courseModal');
+          initApp(data);
+        }
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, 'Save Course');
+      })
+      .saveCourse(getActiveClassId(), coursePayload);
+  }
+
+  function openClassModal(classId) {
+    activeEditClassId = classId;
+    const cl = APP.classes.find(x => x.Class_ID === classId);
+    document.getElementById('classModalTitle').innerText = cl ? 'Edit Class / Block' : 'Add New Class / Block';
+    document.getElementById('edClassName').value = cl ? cl.Class_Name : '';
+    document.getElementById('edClassBlock').value = cl ? cl.Block_Letter : '';
+    document.getElementById('edClassCourse').innerHTML = APP.courses.map(c => `<option value="${c.Course_ID}">${c.Course_Name}</option>`).join('');
+    if (cl) document.getElementById('edClassCourse').value = cl.Course_ID;
+
+    const calSel = document.getElementById('edClassCal');
+    const cals = cachedCalendars || [];
+    calSel.innerHTML = '<option value="">-- Select Assessment Calendar --</option>' + cals.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    if (cl && cl.Assessment_Calendar_ID) calSel.value = cl.Assessment_Calendar_ID;
+    document.getElementById('classModal').classList.add('open');
+  }
+
+  function submitClassForm() {
+    const name = document.getElementById('edClassName').value.trim(); if (!name) { alert('Enter a class name.'); return; }
+    const btn = document.getElementById('saveClassBtn'); btn.innerText = 'Saving...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(data => {
+      btn.innerText = 'Save Class'; btn.disabled = false; closeModal('classModal'); initApp(data);
+    }).withFailureHandler(err => { handleAppError(err, btn, 'Save Class'); })
+      .saveClass(getActiveClassId(), {
+        Class_ID: activeEditClassId, Course_ID: document.getElementById('edClassCourse').value,
+        Class_Name: name, Block_Letter: document.getElementById('edClassBlock').value.trim().toUpperCase(),
+        Assessment_Calendar_ID: document.getElementById('edClassCal').value
+      });
+  }
+
+  function saveGlobalForm() {
+    const btn = document.getElementById('saveCfgBtn'); btn.innerText = 'Saving...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(data => {
+      APP = data; btn.innerText = 'Saved ✓'; populateSettingsForm();
+      setTimeout(() => { btn.innerText = 'Save Global Settings'; btn.disabled = false; }, 1200);
+    }).withFailureHandler(err => { handleAppError(err, btn, 'Save Global Settings'); })
+      .saveGlobalSettings(
+        getActiveClassId(),
+        {
+          Teacher_Email: document.getElementById('cfgTeacherEmail').value.trim(),
+          Rotation_Calendar_ID: document.getElementById('cfgRotCal').value
+        },
+        document.getElementById('cfgApiKey').value.trim(),
+        document.getElementById('setAiModel').value.trim()
+      );
+  }
+
+  function renderDefaultBoundariesEditor() {
+    const pName = APP.config.Primary_Scale_Name || 'IB';
+    const sName = APP.config.Secondary_Scale_Name || 'Nido';
+    document.getElementById('defL4Label').innerText = 'L4 Summative Boundaries (' + pName + ' 1–7)';
+    document.getElementById('defL3Label').innerText = 'L3 Formative Boundaries (' + sName + ', Max 3.0)';
+    document.getElementById('defL2Label').innerText = 'L2 Check-in Boundaries (' + sName + ', Max 2.0)';
+
+    const l4 = {};
+    (APP.gradeScales || []).forEach(function(g) { l4[String(g.Primary_Grade)] = Number(g.Default_Min_Percent); });
+
+    let l3 = { '3.0': 80, '2.5': 70, '2.0': 60, '1.5': 50, '1.0': 35, '0.5': 0 };
+    try { if (APP.config.Default_L3_Boundaries) l3 = JSON.parse(APP.config.Default_L3_Boundaries); } catch (e) {}
+
+    let l2 = { '2.0': 75, '1.5': 55, '1.0': 35, '0.5': 0 };
+    try { if (APP.config.Default_L2_Boundaries) l2 = JSON.parse(APP.config.Default_L2_Boundaries); } catch (e) {}
+
+    const buildInputs = function(obj, clsName) {
+      return Object.keys(obj).sort(function(a, b) { return Number(b) - Number(a); }).map(function(k) {
+        return '<div class="b-item"><label>' + k + '</label><input type="number" min="0" max="100" class="' + clsName + '" data-grade="' + k + '" value="' + obj[k] + '" title="Minimum % for grade ' + k + '"></div>';
+      }).join('');
+    };
+
+    document.getElementById('defBoundsL4').innerHTML = buildInputs(l4, 'def-b-l4');
+    document.getElementById('defBoundsL3').innerHTML = buildInputs(l3, 'def-b-l3');
+    document.getElementById('defBoundsL2').innerHTML = buildInputs(l2, 'def-b-l2');
+  }
+
+  function saveDefaultBoundariesForm() {
+    const readGroup = function(clsName) {
+      const obj = {};
+      let invalid = false;
+      document.querySelectorAll('.' + clsName).forEach(function(inp) {
+        const val = Number(inp.value);
+        if (inp.value === '' || isNaN(val) || val < 0 || val > 100) invalid = true;
+        obj[inp.dataset.grade] = val;
+      });
+      return invalid ? null : obj;
+    };
+
+    const l4 = readGroup('def-b-l4');
+    const l3 = readGroup('def-b-l3');
+    const l2 = readGroup('def-b-l2');
+    if (!l4 || !l3 || !l2) {
+      alert('All grade boundaries must be numbers between 0 and 100.');
+      return;
+    }
+
+    const btn = document.getElementById('saveDefBoundsBtn');
+    btn.innerText = 'Saving...';
+    btn.disabled = true;
+    google.script.run
+      .withSuccessHandler(function(data) {
+        APP = data;
+        btn.innerText = 'Saved ✓';
+        renderDefaultBoundariesEditor();
+        setTimeout(function() { btn.innerText = 'Save Default Boundaries'; btn.disabled = false; }, 1200);
+      })
+      .withFailureHandler(function(err) {
+        handleAppError(err, btn, 'Save Default Boundaries');
+      })
+      .saveDefaultBoundaries(getActiveClassId(), l4, l3, l2);
+  }
+
+  function submitRosterImport() {
+    const raw = document.getElementById('rosterPasteBox').value.trim(); if (!raw) return;
+    const list = raw.split('\n').map(l => { const p = l.includes('\t') ? l.split('\t') : l.split(','); return { name:(p[0]||'').trim(), email:(p[1]||'').trim(), parentEmails:(p[2]||'').trim(), target:(p[3]||'').trim() }; }).filter(s => s.name);
+    const btn = document.getElementById('importRosterBtn'); btn.innerText = 'Importing...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(data => {
+      document.getElementById('rosterPasteBox').value = ''; btn.innerText = `Imported ${list.length} ✓`; initApp(data);
+      setTimeout(() => { btn.innerText = 'Import into Active Class'; btn.disabled = false; }, 1500);
+    }).withFailureHandler(err => { handleAppError(err, btn, 'Import into Active Class'); })
+      .importStudentsBatch(getActiveClassId(), list);
+  }
+
+  function renderRosterManageTable() {
+    const tbl = document.getElementById('rosterManageTable');
+    if (!APP.students.length) { tbl.innerHTML = '<tr><td style="padding:18px; color:var(--muted);">No active students in this class yet.</td></tr>'; return; }
+    tbl.innerHTML = '<thead><tr><th class="left">Name</th><th class="left">Student Email</th><th class="left">Parent Email(s)</th><th>Level</th><th>Target</th><th>Edit</th></tr></thead><tbody>' +
+      APP.students.map(s => `<tr><td class="left"><strong>${s.Full_Name}</strong></td><td class="left" style="font-size:13px;">${s.Student_Email||'—'}</td><td class="left" style="font-size:13px;">${s.Parent_Emails||'—'}</td><td>${s.Course_Level||'HL'}</td><td>${s.Target_Grade||'—'}</td><td><button class="btn-icon" onclick="openEditStudentModal('${s.Student_ID}')">✏️</button></td></tr>`).join('') + '</tbody>';
+  }
+
+  function openEditStudentModal(id) {
+    activeEditStudentId = id; const s = APP.students.find(x => x.Student_ID === id); if (!s) return;
+    document.getElementById('edStuName').value = s.Full_Name||''; document.getElementById('edStuEmail').value = s.Student_Email||'';
+    document.getElementById('edStuParents').value = s.Parent_Emails||''; document.getElementById('edStuTarget').value = s.Target_Grade||'';
+    document.getElementById('edStuLevel').value = s.Course_Level||'HL'; document.getElementById('editStudentModal').classList.add('open');
+  }
+
+  function submitEditStudent() {
+    const btn = document.getElementById('saveStuBtn'); btn.innerText = 'Saving...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(data => { btn.innerText = 'Save Changes'; btn.disabled = false; closeModal('editStudentModal'); initApp(data); })
+      .withFailureHandler(err => { handleAppError(err, btn, 'Save Changes'); })
+      .updateStudent(getActiveClassId(), { Student_ID: activeEditStudentId, Full_Name: document.getElementById('edStuName').value.trim(), Student_Email: document.getElementById('edStuEmail').value.trim(), Parent_Emails: document.getElementById('edStuParents').value.trim(), Target_Grade: document.getElementById('edStuTarget').value, Course_Level: document.getElementById('edStuLevel').value });
+  }
+
+  function confirmRemoveStudent() {
+    if (!confirm('Archive this student from this class?')) return;
+    google.script.run.withSuccessHandler(data => { closeModal('editStudentModal'); initApp(data); }).deactivateStudent(getActiveClassId(), activeEditStudentId);
+  }
+
+  function loadTemplateIntoEditor() {
+    const tpl = APP.emailTemplates.find(t => t.Template_ID === document.getElementById('cfgTplSelect').value); if (!tpl) return;
+    document.getElementById('cfgTplTone').value = tpl.Tone_Label||''; document.getElementById('cfgTplSubject').value = tpl.Subject_Template||''; document.getElementById('cfgTplBody').value = tpl.Body_Template||'';
+  }
+
+  function insertTag(tag) {
+    const ta = document.getElementById('cfgTplBody'), s = ta.selectionStart, e = ta.selectionEnd;
+    ta.value = ta.value.substring(0, s) + tag + ta.value.substring(e); ta.focus(); ta.selectionStart = ta.selectionEnd = s + tag.length;
+  }
+
+  function submitEmailTemplate() {
+    const btn = document.getElementById('saveTplBtn'); btn.innerText = 'Saving...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(data => { APP = data; btn.innerText = 'Saved ✓'; populateSettingsForm(); setTimeout(() => { btn.innerText = 'Save Template'; btn.disabled = false; }, 1200); })
+      .withFailureHandler(err => { handleAppError(err, btn, 'Save Template'); })
+      .saveEmailTemplate(getActiveClassId(), { Template_ID: document.getElementById('cfgTplSelect').value, Tone_Label: document.getElementById('cfgTplTone').value.trim(), Subject_Template: document.getElementById('cfgTplSubject').value, Body_Template: document.getElementById('cfgTplBody').value });
+  }
+
+  function confirmClearDemoData() {
+    if (!confirm('Delete all sample students, assessments, scores, and agenda rows across all classes?')) return;
+    const btn = document.getElementById('clearDemoBtn'); btn.innerText = 'Clearing...'; btn.disabled = true;
+    google.script.run.withSuccessHandler(data => { btn.innerText = 'Cleared ✓'; activeSection = 'MAIN'; initApp(data); setTimeout(() => { btn.innerText = 'Clear Demo Data'; btn.disabled = false; }, 1200); })
+      .withFailureHandler(err => { handleAppError(err, btn, 'Clear Demo Data'); })
+      .clearDemoData(getActiveClassId());
+  }
+  /* --- INTERACTIVE SETUP TUTORIAL --- */
+  let currentTutStep = 0;
+  const TUTORIAL_STEPS = [
+    {
+      title: '👋 Welcome to UltraSuperMarkbook (USM)',
+      body: '<p style="margin-top:0;">USM combines a question-by-question IB markbook, variable grade boundaries, student analytics, Gmail parent drafts, and a rotation-synced Daily Agenda—all backed by your own Google Sheet.</p>' +
+            '<div class="clash-box clash-blue"><strong>Demo Mode is currently active</strong> so you can click around sample students and assessments safely before clearing the sample data.</div>'
+    },
+    {
+      title: 'Step 1 of 5: Global Settings & Rotation Calendar',
+      body: '<p style="margin-top:0;">Open <strong>⚙️ Settings</strong> in the top bar to configure your workspace:</p>' +
+            '<ul style="padding-left:20px; margin:8px 0;">' +
+            '<li>Confirm your <strong>Teacher Google Email</strong> (controls teacher vs. student view).</li>' +
+            '<li>Select your <strong>School Rotation Calendar</strong> (Day 1: ABCD / Day 2: EFGH) so USM can auto-build your lesson dates.</li>' +
+            '<li>Optionally add a personal <strong>Gemini API Key</strong> if you want AI PDF extraction or AI-drafted parent emails.</li></ul>',
+      actionLabel: 'Open Settings →',
+      actionFn: function() { closeTutorialModal(); switchTeacherTab('SETTINGS'); }
+    },
+    {
+      title: 'Step 2 of 5: Courses, Taxonomy & Classes',
+      body: '<p style="margin-top:0;">USM separates shared curricula from individual teaching blocks:</p>' +
+            '<ul style="padding-left:20px; margin:8px 0;">' +
+            '<li><strong>📚 Courses:</strong> Create your course (e.g., <em>IB Physics HL G11</em>), set alert thresholds, and customize its <strong>Topics, AOs, and Papers</strong>.</li>' +
+            '<li><strong>🏫 Classes / Blocks:</strong> Add each block (A–H) and link it to its Course and Grade-Level Assessment Calendar. Blocks sharing a course can clone tests and copy lesson agendas.</li></ul>',
+      actionLabel: 'Go to Courses & Classes →',
+      actionFn: function() { closeTutorialModal(); switchTeacherTab('SETTINGS'); }
+    },
+    {
+      title: 'Step 3 of 5: Import Your Roster & Clear Demo Data',
+      body: '<p style="margin-top:0;">Still inside <strong>⚙️ Settings</strong>:</p>' +
+            '<ul style="padding-left:20px; margin:8px 0;">' +
+            '<li>Click <strong>Clear Demo Data</strong> at the bottom of Settings when you are ready to wipe the sample students and tests.</li>' +
+            '<li>Switch to each class in the top-left dropdown and paste your roster into <strong>PowerSchool Roster Import</strong> (<code>Name, Student Email, Parent Email, Target Grade</code>).</li>' +
+            '<li>Adjust your <strong>Default Grade Boundaries</strong> for L4, L3, and L2 assessments.</li></ul>'
+    },
+    {
+      title: 'Step 4 of 5: Markbook, Boundaries & Gmail Drafts',
+      body: '<p style="margin-top:0;">On the <strong>📊 Markbook</strong> tab:</p>' +
+            '<ul style="padding-left:20px; margin:8px 0;">' +
+            '<li>Click <strong>+ New Assessment</strong> to build a test question-by-question (or single total score), and <strong>✏️ Edit Assessment</strong> anytime to update questions or visibility.</li>' +
+            '<li>Click any <strong>student row</strong> for fast keyboard mark entry (<code>Space</code> or <code>Enter</code> jumps to the next question).</li>' +
+            '<li>Use <strong>📊 Boundaries & Histogram</strong> to adjust grade cutoffs live, <strong>👤</strong> for a student\'s Topic/AO deep-dive, and <strong>✉️</strong> to create a ready-to-send Gmail draft.</li></ul>',
+      actionLabel: 'Open Markbook →',
+      actionFn: function() { closeTutorialModal(); switchTeacherTab('MAIN'); }
+    },
+    {
+      title: 'Step 5 of 5: Daily Agenda, Clash Check & Student View',
+      body: '<p style="margin-top:0;">Finish your workflow with two time-savers:</p>' +
+            '<ul style="padding-left:20px; margin:8px 0;">' +
+            '<li><strong>📅 Daily Agenda:</strong> Pick a date range and click <strong>🔄 Sync Dates</strong> to pull every lesson for your block letter. Use <strong>🔁 Rescan & Shift</strong> if holidays or schedule changes shift the rotation.</li>' +
+            '<li><strong>📅 Post to Calendar:</strong> Scans your grade-level calendar for student assessment clashes, invites the class, and optionally adds the test to your Daily Agenda.</li>' +
+            '<li><strong>View As:</strong> Use the top-right dropdown to preview the exact read-only portal your students see when they open your Web App link.</li></ul>',
+      actionLabel: 'Open Daily Agenda →',
+      actionFn: function() { closeTutorialModal(); switchTeacherTab('AGENDA'); }
+    }
+  ];
+
+  function openTutorialModal(stepIdx) {
+    currentTutStep = typeof stepIdx === 'number' ? stepIdx : 0;
+    document.getElementById('tutDontShowAgain').checked = !!localStorage.getItem('usm_tut_seen');
+    renderTutorialStep();
+    document.getElementById('tutorialModal').classList.add('open');
+  }
+
+  function closeTutorialModal() {
+    document.getElementById('tutorialModal').classList.remove('open');
+  }
+
+  function stepTutorial(delta) {
+    const next = currentTutStep + delta;
+    if (next < 0) return;
+    if (next >= TUTORIAL_STEPS.length) {
+      closeTutorialModal();
+      return;
+    }
+    currentTutStep = next;
+    renderTutorialStep();
+  }
+
+  function renderTutorialStep() {
+    const step = TUTORIAL_STEPS[currentTutStep];
+    document.getElementById('tutStepTitle').innerText = step.title;
+    document.getElementById('tutStepCounter').innerText = 'Step ' + (currentTutStep + 1) + ' of ' + TUTORIAL_STEPS.length;
+    let bodyHtml = step.body;
+    if (step.actionLabel && step.actionFn) {
+      bodyHtml += '<div style="margin-top:12px;"><button class="btn-ghost" id="tutActionBtn" style="font-size:13px;">' + step.actionLabel + '</button></div>';
+    }
+    document.getElementById('tutStepBody').innerHTML = bodyHtml;
+    if (step.actionLabel && step.actionFn) {
+      document.getElementById('tutActionBtn').onclick = step.actionFn;
+    }
+    document.getElementById('tutPrevBtn').style.visibility = currentTutStep === 0 ? 'hidden' : 'visible';
+    document.getElementById('tutNextBtn').innerText = currentTutStep === TUTORIAL_STEPS.length - 1 ? 'Finish ✓' : 'Next →';
+  }
+</script>
+</body>
+</html>
